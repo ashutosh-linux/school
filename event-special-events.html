@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Celebrations – Intech Kids Play School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #E91E63;
+      --accent: #FF5722;
+      --dark: #22223b;
+      --light-bg: #fff9ec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #FF5722 0%, #E91E63 50%, #9C27B0 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      background-color: #333;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      color: #FF5722;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 20px;
+      background: white;
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .event-hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: white;
+      margin: 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-hero h1 {
+      font-size: 2.5em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .event-date-venue {
+      font-size: 1.2em;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .celebrations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .celebration-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .celebration-card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .photo-gallery {
+      padding: 40px 20px;
+    }
+
+    .photo-gallery h2 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #333;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="Logo">
+      <span>INTECH KIDS PLAY SCHOOL</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <a href="gallrey.html" class="back-button">← Back to Gallery</a>
+
+  <section class="event-hero">
+    <h1>🎉 Special Celebrations</h1>
+    <div class="event-date-venue">
+      <strong>Schedule:</strong> Monthly Events | <strong>Venue:</strong> Various Locations
+    </div>
+    <div class="event-description">
+      <p>Join us for our exciting monthly special celebrations! These events bring our school community together to celebrate festivals, achievements, and create joyful memories throughout the year.</p>
+    </div>
+  </section>
+
+  <section class="celebrations-grid">
+    <div class="celebration-card">
+      <h3>🎂 Birthday Celebrations</h3>
+      <p>Monthly birthday parties for all children with cake, games, and special recognition for birthday celebrants.</p>
+    </div>
+
+    <div class="celebration-card">
+      <h3>🎃 Festival Celebrations</h3>
+      <p>Cultural festivals, Halloween, Christmas, Easter, and other seasonal celebrations with decorations and activities.</p>
+    </div>
+
+    <div class="celebration-card">
+      <h3>🏆 Achievement Days</h3>
+      <p>Celebrating student accomplishments, milestones, and progress with certificates and special recognition.</p>
+    </div>
+
+    <div class="celebration-card">
+      <h3>👨‍👩‍👧‍👦 Family Fun Days</h3>
+      <p>Special events for families with games, activities, and opportunities to connect with other families.</p>
+    </div>
+  </section>
+
+  <section class="photo-gallery">
+    <h2>📸 Celebration Memories</h2>
+    <div class="photo-grid">
+      <img src="gallery1.jpg" alt="Special Celebrations">
+      <img src="gallery2.jpg" alt="Festival Events">
+      <img src="gallery7.jpg" alt="Birthday Celebrations">
+      <img src="gallery8.jpg" alt="Achievement Days">
+      <img src="gallery3.jpg" alt="Family Events">
+      <img src="gallery6.jpg" alt="Fun Celebrations">
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Intech Kids Play School • All rights reserved<br>
+    <small>For celebration details, contact us at events@intechkids.com</small>
+  </footer>
+
+</body>
+
+</html>

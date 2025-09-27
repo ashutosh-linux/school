@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Learning Sessions – Intech Kids Play School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #3F51B5;
+      --accent: #00BCD4;
+      --dark: #22223b;
+      --light-bg: #fff9ec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #00BCD4 0%, #3F51B5 50%, #009688 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      background-color: #333;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .back-button {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 20px;
+      background: white;
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .event-hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: white;
+      margin: 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-hero h1 {
+      font-size: 2.5em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .event-date-venue {
+      font-size: 1.2em;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .event-description {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1em;
+    }
+
+    .learning-areas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .learning-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      border-top: 5px solid var(--accent);
+    }
+
+    .learning-card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .daily-routine {
+      background: white;
+      margin: 20px;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .daily-routine h2 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .routine-timeline {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .routine-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 0;
+      border-left: 3px solid var(--accent);
+      padding-left: 25px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .routine-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .routine-time {
+      font-weight: 600;
+      color: var(--primary);
+      margin-right: 20px;
+      min-width: 100px;
+    }
+
+    .routine-activity {
+      flex: 1;
+    }
+
+    .photo-gallery {
+      padding: 40px 20px;
+    }
+
+    .photo-gallery h2 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #333;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="Logo">
+      <span>INTECH KIDS PLAY SCHOOL</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <a href="gallrey.html" class="back-button">← Back to Gallery</a>
+
+  <section class="event-hero">
+    <h1>📚 Interactive Learning Sessions</h1>
+    <div class="event-date-venue">
+      <strong>Schedule:</strong> Daily Activities | <strong>Time:</strong> 9:00 AM - 3:00 PM<br>
+      <strong>Venue:</strong> All Classrooms & Learning Centers
+    </div>
+    <div class="event-description">
+      <p>Experience our dynamic Interactive Learning Sessions where education comes alive through play, exploration, and hands-on activities. Our curriculum is designed to make learning fun, engaging, and meaningful for every child's developmental needs.</p>
+    </div>
+  </section>
+
+  <section class="learning-areas">
+    <div class="learning-card">
+      <h3>🔤 Language & Literacy</h3>
+      <p>Phonics games, storytelling sessions, alphabet recognition, and early reading skills through interactive books and digital tools.</p>
+    </div>
+
+    <div class="learning-card">
+      <h3>🔢 Mathematics Fun</h3>
+      <p>Number recognition, counting games, shape exploration, and basic math concepts through manipulatives and visual aids.</p>
+    </div>
+
+    <div class="learning-card">
+      <h3>🌍 Science Discovery</h3>
+      <p>Nature exploration, simple experiments, weather observation, and scientific thinking through hands-on investigations.</p>
+    </div>
+
+    <div class="learning-card">
+      <h3>🎵 Music & Movement</h3>
+      <p>Rhythm activities, singing songs, musical instruments exploration, and dance to enhance motor skills and creativity.</p>
+    </div>
+
+    <div class="learning-card">
+      <h3>👥 Social Skills</h3>
+      <p>Cooperative games, sharing activities, emotion recognition, and friendship building through group interactions.</p>
+    </div>
+
+    <div class="learning-card">
+      <h3>🎨 Creative Expression</h3>
+      <p>Art projects, dramatic play, creative writing, and imagination activities to foster self-expression and creativity.</p>
+    </div>
+  </section>
+
+  <section class="daily-routine">
+    <h2>🕐 Daily Learning Schedule</h2>
+    <div class="routine-timeline">
+      <div class="routine-item">
+        <div class="routine-time">9:00 AM</div>
+        <div class="routine-activity">
+          <strong>Welcome Circle Time</strong><br>
+          Morning greetings, weather discussion, calendar time, and daily planning
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-time">9:30 AM</div>
+        <div class="routine-activity">
+          <strong>Language Arts Center</strong><br>
+          Phonics activities, letter recognition, storytelling, and vocabulary building
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-time">10:15 AM</div>
+        <div class="routine-activity">
+          <strong>Snack Time & Social Learning</strong><br>
+          Healthy eating habits, table manners, and social conversation skills
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-time">10:45 AM</div>
+        <div class="routine-activity">
+          <strong>Mathematics Discovery</strong><br>
+          Number games, counting activities, pattern recognition, and shape sorting
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-time">11:30 AM</div>
+        <div class="routine-activity">
+          <strong>Outdoor Learning & Play</strong><br>
+          Nature exploration, physical development, and scientific observations
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-time">12:15 PM</div>
+        <div class="routine-activity">
+          <strong>Lunch & Rest Time</strong><br>
+          Nutritious meal time, quiet activities, and relaxation period
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-time">1:15 PM</div>
+        <div class="routine-activity">
+          <strong>Creative Arts & Crafts</strong><br>
+          Art projects, music activities, and creative expression time
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-time">2:00 PM</div>
+        <div class="routine-activity">
+          <strong>Science & Exploration</strong><br>
+          Hands-on experiments, discovery activities, and STEM learning
+        </div>
+      </div>
+
+      <div class="routine-item">
+        <div class="routine-time">2:45 PM</div>
+        <div class="routine-activity">
+          <strong>Reflection & Closing Circle</strong><br>
+          Review of learning, sharing experiences, and preparation for home
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo-gallery">
+    <h2>📸 Learning in Action</h2>
+    <div class="photo-grid">
+      <img src="gallery3.jpg" alt="Classroom Activities">
+      <img src="gallery1.jpg" alt="Interactive Learning">
+      <img src="gallery5.jpg" alt="Creative Activities">
+      <img src="gallery2.jpg" alt="Group Learning">
+      <img src="gallery6.jpg" alt="Outdoor Learning">
+      <img src="gallery8.jpg" alt="Art & Learning">
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Intech Kids Play School • All rights reserved<br>
+    <small>For curriculum details, contact us at academics@intechkids.com</small>
+  </footer>
+
+</body>
+
+</html>

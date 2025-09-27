@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent-Teacher Meetings – Intech Kids Play School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #607D8B;
+      --accent: #00ACC1;
+      --dark: #22223b;
+      --light-bg: #fff9ec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #00ACC1 0%, #607D8B 50%, #455A64 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .header {
+      background-color: #333;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .back-button {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 20px;
+      background: white;
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .event-hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      margin: 20px;
+      border-radius: 25px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeInUp 1s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-hero::before {
+      content: '👥🤝📝💬';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3em;
+      opacity: 0.1;
+      animation: slideInLeft 2s ease-out 0.5s both;
+    }
+
+    .event-hero h1 {
+      font-size: 3.2em;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-date-venue {
+      font-size: 1.2em;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .meeting-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .info-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .info-card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .photo-gallery {
+      padding: 40px 20px;
+    }
+
+    .photo-gallery h2 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #333;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="Logo">
+      <span>INTECH KIDS PLAY SCHOOL</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <a href="gallrey.html" class="back-button">← Back to Gallery</a>
+
+  <section class="event-hero">
+    <h1>👥 Parent-Teacher Meetings</h1>
+    <div class="event-date-venue">
+      <strong>Schedule:</strong> Quarterly | <strong>Duration:</strong> Individual 20-minute sessions<br>
+      <strong>Venue:</strong> Individual Classrooms & Conference Room
+    </div>
+    <div class="event-description">
+      <p>Join us for our quarterly Parent-Teacher Meetings where we discuss your child's progress, development, and create collaborative plans for their continued growth and success.</p>
+    </div>
+  </section>
+
+  <section class="meeting-info">
+    <div class="info-card">
+      <h3>📊 Progress Reports</h3>
+      <p>Detailed discussion of your child's academic, social, and emotional development with personalized feedback and recommendations.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🎯 Goal Setting</h3>
+      <p>Collaborative goal setting for the next quarter with specific, achievable targets for your child's development.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>🏠 Home Support</h3>
+      <p>Practical strategies and activities you can implement at home to support your child's learning and development.</p>
+    </div>
+
+    <div class="info-card">
+      <h3>❓ Q&A Session</h3>
+      <p>Open discussion time for parents to ask questions, share concerns, and receive professional guidance from teachers.</p>
+    </div>
+  </section>
+
+  <section class="photo-gallery">
+    <h2>📸 Community Connections</h2>
+    <div class="photo-grid">
+      <img src="gallery2.jpg" alt="Parent-Teacher Meetings">
+      <img src="gallery1.jpg" alt="Community Events">
+      <img src="gallery7.jpg" alt="School Gatherings">
+      <img src="gallery3.jpg" alt="Family Involvement">
+      <img src="gallery8.jpg" alt="Educational Discussions">
+      <img src="gallery6.jpg" alt="School Community">
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Intech Kids Play School • All rights reserved<br>
+    <small>To schedule meetings, contact us at meetings@intechkids.com</small>
+  </footer>
+
+</body>
+
+</html>

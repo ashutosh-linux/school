@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard - Intech Kids Play School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --secondary: #4ECDC4;
+      --accent: #ffe66d;
+      --success: #43e97b;
+      --warning: #f39c12;
+      --danger: #e74c3c;
+      --white: #fff;
+      --dark: #22223b;
+      --light-gray: #f8f9fa;
+      --border: #e9ecef;
+      --sidebar-width: 280px;
+      --teacher-primary: #667eea;
+      --teacher-secondary: #764ba2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Layout */
+    .teacher-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(135deg, var(--teacher-primary) 0%, var(--teacher-secondary) 100%);
+      color: white;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .sidebar.collapsed {
+      width: 80px;
+    }
+
+    .sidebar-header {
+      padding: 30px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .sidebar-header h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.4rem;
+      margin-top: 10px;
+    }
+
+    .sidebar.collapsed .sidebar-header h2,
+    .sidebar.collapsed .menu-text {
+      display: none;
+    }
+
+    .sidebar-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .sidebar-menu {
+      padding: 20px 0;
+    }
+
+    .menu-section {
+      margin-bottom: 30px;
+    }
+
+    .menu-section-title {
+      padding: 0 20px 10px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .menu-item:hover,
+    .menu-item.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      padding-left: 30px;
+    }
+
+    .menu-item i {
+      width: 20px;
+      margin-right: 15px;
+      font-size: 1.1rem;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      transition: all 0.3s ease;
+    }
+
+    .main-content.expanded {
+      margin-left: 80px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: white;
+      padding: 20px 30px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .page-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2rem;
+      color: var(--dark);
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teacher-primary), var(--teacher-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      background: var(--danger);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+    }
+
+    /* Content Area */
+    .content-area {
+      padding: 30px;
+    }
+
+    /* Teacher Info Card */
+    .teacher-info-card {
+      background: linear-gradient(135deg, var(--teacher-primary), var(--teacher-secondary));
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .teacher-info-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      transform: rotate(45deg);
+    }
+
+    .teacher-info {
+      position: relative;
+      z-index: 1;
+    }
+
+    .teacher-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .teacher-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .teacher-detail-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .teacher-detail-label {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      margin-bottom: 5px;
+    }
+
+    .teacher-detail-value {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      margin: 0 auto 15px;
+    }
+
+    .stat-icon.students { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .stat-icon.homework { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .stat-icon.attendance { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+    .stat-icon.notices { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    /* Tab Content */
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .card-header {
+      padding: 25px 30px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .card-content {
+      padding: 30px;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .quick-action-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .quick-action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .quick-action-icon {
+      font-size: 2.5rem;
+      color: var(--teacher-primary);
+      margin-bottom: 15px;
+    }
+
+    .quick-action-title {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .quick-action-desc {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    /* Student List */
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .student-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .student-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .student-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .student-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      margin-right: 15px;
+    }
+
+    .student-info h4 {
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .student-id {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .student-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Homework Assignment */
+    .homework-form {
+      background: var(--light-gray);
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--teacher-primary);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    /* Homework List */
+    .homework-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .homework-item {
+      background: var(--light-gray);
+      border-left: 4px solid var(--teacher-primary);
+      padding: 20px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .homework-item:hover {
+      background: rgba(102, 126, 234, 0.1);
+      border-left-color: var(--teacher-secondary);
+    }
+
+    .homework-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+    }
+
+    .homework-subject {
+      font-weight: 600;
+      color: var(--dark);
+      font-size: 1.1rem;
+    }
+
+    .homework-date {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .homework-description {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .homework-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .due-date {
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .homework-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Notice Creation */
+    .notice-form {
+      background: linear-gradient(135deg, rgba(255, 230, 109, 0.1), rgba(255, 107, 107, 0.1));
+      border: 2px solid var(--accent);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+
+    .notice-preview {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teacher-primary), var(--teacher-secondary));
+      color: white;
+    }
+
+    .btn-secondary {
+      background: var(--light-gray);
+      color: var(--dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: white;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Status Badges */
+    .status-badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .status-active { background: rgba(67, 233, 123, 0.2); color: var(--success); }
+    .status-pending { background: rgba(243, 156, 18, 0.2); color: var(--warning); }
+    .status-sent { background: rgba(102, 126, 234, 0.2); color: var(--teacher-primary); }
+
+    /* Attendance Tracking */
+    .attendance-grid {
+      display: grid;
+      gap: 15px;
+    }
+
+    .attendance-row {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+    }
+
+    .attendance-student {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .attendance-controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .attendance-btn {
+      padding: 6px 15px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .attendance-present {
+      background: var(--success);
+      color: white;
+    }
+
+    .attendance-absent {
+      background: var(--danger);
+      color: white;
+    }
+
+    .attendance-btn:not(.selected) {
+      background: var(--light-gray);
+      color: #666;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #999;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .content-area {
+        padding: 20px 15px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .teacher-details {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .student-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="teacher-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+        <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: var(--accent);"></i>
+        <h2>Teacher Portal</h2>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-section">
+          <div class="menu-section-title">Overview</div>
+          <a href="#" class="menu-item active" onclick="showTab('dashboard')">
+            <i class="fas fa-tachometer-alt"></i>
+            <span class="menu-text">Dashboard</span>
+          </a>
+          <a href="#" class="menu-item" onclick="showTab('students')">
+            <i class="fas fa-users"></i>
+            <span class="menu-text">My Students</span>
+          </a>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-section-title">Academic</div>
+          <a href="#" class="menu-item" onclick="showTab('homework')">
+            <i class="fas fa-book-open"></i>
+            <span class="menu-text">Homework</span>
+          </a>
+          <a href="#" class="menu-item" onclick="showTab('attendance')">
+            <i class="fas fa-calendar-check"></i>
+            <span class="menu-text">Attendance</span>
+          </a>
+          <a href="#" class="menu-item" onclick="showTab('grades')">
+            <i class="fas fa-star"></i>
+            <span class="menu-text">Grades</span>
+          </a>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-section-title">Communication</div>
+          <a href="#" class="menu-item" onclick="showTab('notices')">
+            <i class="fas fa-bullhorn"></i>
+            <span class="menu-text">Notices</span>
+          </a>
+          <a href="#" class="menu-item" onclick="showTab('messages')">
+            <i class="fas fa-comments"></i>
+            <span class="menu-text">Parent Messages</span>
+          </a>
+          <a href="#" class="menu-item" onclick="showTab('events')">
+            <i class="fas fa-calendar-alt"></i>
+            <span class="menu-text">Events</span>
+          </a>
+        </div>
+
+        <div class="menu-section">
+          <div class="menu-section-title">Resources</div>
+          <a href="#" class="menu-item" onclick="showTab('materials')">
+            <i class="fas fa-folder"></i>
+            <span class="menu-text">Materials</span>
+          </a>
+          <a href="#" class="menu-item" onclick="showTab('schedule')">
+            <i class="fas fa-clock"></i>
+            <span class="menu-text">Schedule</span>
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        <button class="mobile-menu-btn" onclick="toggleSidebar()" style="display: none;">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1 class="page-title">Teacher Dashboard</h1>
+        
+        <div class="top-bar-right">
+          <div class="user-profile">
+            <div class="user-avatar">T</div>
+            <span>Teacher User</span>
+          </div>
+          
+          <button class="logout-btn" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-area">
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+          <!-- Teacher Information Card -->
+          <div class="teacher-info-card">
+            <div class="teacher-info">
+              <div class="teacher-name">
+                <i class="fas fa-user-tie"></i> Mrs. Sarah Johnson
+              </div>
+              <div class="teacher-details">
+                <div class="teacher-detail-item">
+                  <div class="teacher-detail-label">Employee ID</div>
+                  <div class="teacher-detail-value">TCH001</div>
+                </div>
+                <div class="teacher-detail-item">
+                  <div class="teacher-detail-label">Subject</div>
+                  <div class="teacher-detail-value">General Studies</div>
+                </div>
+                <div class="teacher-detail-item">
+                  <div class="teacher-detail-label">Classes</div>
+                  <div class="teacher-detail-value">Nursery A, Nursery B</div>
+                </div>
+                <div class="teacher-detail-item">
+                  <div class="teacher-detail-label">Experience</div>
+                  <div class="teacher-detail-value">5 Years</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon students">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-number">42</div>
+              <div class="stat-label">Total Students</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon homework">
+                <i class="fas fa-tasks"></i>
+              </div>
+              <div class="stat-number">8</div>
+              <div class="stat-label">Pending Homeworks</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon attendance">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <div class="stat-number">92%</div>
+              <div class="stat-label">Avg Attendance</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon notices">
+                <i class="fas fa-bullhorn"></i>
+              </div>
+              <div class="stat-number">5</div>
+              <div class="stat-label">Notices Sent</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="quick-actions">
+            <div class="quick-action-card" onclick="openModal('homeworkModal')">
+              <i class="fas fa-plus-circle quick-action-icon"></i>
+              <div class="quick-action-title">Assign Homework</div>
+              <div class="quick-action-desc">Create new homework assignments</div>
+            </div>
+
+            <div class="quick-action-card" onclick="openModal('noticeModal')">
+              <i class="fas fa-megaphone quick-action-icon"></i>
+              <div class="quick-action-title">Send Notice</div>
+              <div class="quick-action-desc">Broadcast to parents</div>
+            </div>
+
+            <div class="quick-action-card" onclick="showTab('attendance')">
+              <i class="fas fa-clipboard-check quick-action-icon"></i>
+              <div class="quick-action-title">Mark Attendance</div>
+              <div class="quick-action-desc">Take daily attendance</div>
+            </div>
+
+            <div class="quick-action-card" onclick="showTab('grades')">
+              <i class="fas fa-award quick-action-icon"></i>
+              <div class="quick-action-title">Grade Students</div>
+              <div class="quick-action-desc">Update student grades</div>
+            </div>
+          </div>
+
+          <!-- Recent Activities -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Activities</div>
+            </div>
+            <div class="card-content">
+              <div class="homework-list">
+                <div class="homework-item">
+                  <div class="homework-header">
+                    <div class="homework-subject">Mathematics Homework</div>
+                    <div class="homework-date">Today</div>
+                  </div>
+                  <div class="homework-description">
+                    Assigned counting exercises for Nursery A - 15 students submitted, 3 pending
+                  </div>
+                  <div class="homework-footer">
+                    <div class="due-date">Due: Tomorrow</div>
+                    <div class="status-badge status-active">Active</div>
+                  </div>
+                </div>
+
+                <div class="homework-item">
+                  <div class="homework-header">
+                    <div class="homework-subject">Parent Notice</div>
+                    <div class="homework-date">Yesterday</div>
+                  </div>
+                  <div class="homework-description">
+                    Sent sports day notice to all parents in Nursery A & B
+                  </div>
+                  <div class="homework-footer">
+                    <div class="due-date">Sent to 42 parents</div>
+                    <div class="status-badge status-sent">Sent</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Students Tab -->
+        <div id="students" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">My Students</div>
+            </div>
+            <div class="card-content">
+              <div class="student-grid">
+                <div class="student-card">
+                  <div class="student-header">
+                    <div class="student-avatar">A</div>
+                    <div class="student-info">
+                      <h4>Aarav Kumar</h4>
+                      <div class="student-id">STU001 - Nursery A</div>
+                    </div>
+                  </div>
+                  <div class="student-actions">
+                    <button class="btn btn-primary btn-small">
+                      <i class="fas fa-eye"></i> View
+                    </button>
+                    <button class="btn btn-secondary btn-small">
+                      <i class="fas fa-comment"></i> Message
+                    </button>
+                  </div>
+                </div>
+
+                <div class="student-card">
+                  <div class="student-header">
+                    <div class="student-avatar">P</div>
+                    <div class="student-info">
+                      <h4>Priya Sharma</h4>
+                      <div class="student-id">STU002 - Nursery A</div>
+                    </div>
+                  </div>
+                  <div class="student-actions">
+                    <button class="btn btn-primary btn-small">
+                      <i class="fas fa-eye"></i> View
+                    </button>
+                    <button class="btn btn-secondary btn-small">
+                      <i class="fas fa-comment"></i> Message
+                    </button>
+                  </div>
+                </div>
+
+                <!-- More student cards would be added dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Homework Tab -->
+        <div id="homework" class="tab-content">
+          <div class="homework-form">
+            <h3 style="margin-bottom: 20px;">Assign New Homework</h3>
+            <form id="homeworkForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="hwClass">Class</label>
+                  <select id="hwClass" class="form-control" required>
+                    <option value="">Select Class</option>
+                    <option value="nursery-a">Nursery A</option>
+                    <option value="nursery-b">Nursery B</option>
+                    <option value="lkg-a">LKG A</option>
+                    <option value="lkg-b">LKG B</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="hwSubject">Subject</label>
+                  <select id="hwSubject" class="form-control" required>
+                    <option value="">Select Subject</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="english">English</option>
+                    <option value="arts">Arts & Crafts</option>
+                    <option value="general">General Studies</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="hwDueDate">Due Date</label>
+                  <input type="date" id="hwDueDate" class="form-control" required>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="hwDescription">Homework Description</label>
+                <textarea id="hwDescription" class="form-control" rows="4" placeholder="Enter detailed homework instructions..." required></textarea>
+              </div>
+              
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Assign Homework
+              </button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Homework Assignments</div>
+            </div>
+            <div class="card-content">
+              <div class="homework-list" id="homeworkList">
+                <div class="homework-item">
+                  <div class="homework-header">
+                    <div class="homework-subject">Mathematics - Nursery A</div>
+                    <div class="homework-date">Today</div>
+                  </div>
+                  <div class="homework-description">
+                    Complete counting exercises from 1 to 20. Practice writing numbers neatly in the workbook.
+                  </div>
+                  <div class="homework-footer">
+                    <div class="due-date">Due: Tomorrow</div>
+                    <div class="homework-actions">
+                      <button class="btn btn-secondary btn-small">
+                        <i class="fas fa-edit"></i> Edit
+                      </button>
+                      <button class="btn btn-warning btn-small">
+                        <i class="fas fa-bell"></i> Remind
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Tab -->
+        <div id="attendance" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Mark Attendance - Nursery A</div>
+              <div style="display: flex; gap: 10px;">
+                <input type="date" class="form-control" style="width: auto;" value="2024-11-01">
+                <button class="btn btn-success">
+                  <i class="fas fa-save"></i> Save Attendance
+                </button>
+              </div>
+            </div>
+            <div class="card-content">
+              <div class="attendance-grid">
+                <div class="attendance-row">
+                  <div class="attendance-student">
+                    <div class="student-avatar">A</div>
+                    <div>
+                      <strong>Aarav Kumar</strong>
+                      <div class="student-id">STU001</div>
+                    </div>
+                  </div>
+                  <div class="attendance-controls">
+                    <button class="attendance-btn attendance-present selected" onclick="markAttendance(this, 'present')">
+                      <i class="fas fa-check"></i> Present
+                    </button>
+                    <button class="attendance-btn attendance-absent" onclick="markAttendance(this, 'absent')">
+                      <i class="fas fa-times"></i> Absent
+                    </button>
+                  </div>
+                </div>
+
+                <div class="attendance-row">
+                  <div class="attendance-student">
+                    <div class="student-avatar">P</div>
+                    <div>
+                      <strong>Priya Sharma</strong>
+                      <div class="student-id">STU002</div>
+                    </div>
+                  </div>
+                  <div class="attendance-controls">
+                    <button class="attendance-btn attendance-present selected" onclick="markAttendance(this, 'present')">
+                      <i class="fas fa-check"></i> Present
+                    </button>
+                    <button class="attendance-btn attendance-absent" onclick="markAttendance(this, 'absent')">
+                      <i class="fas fa-times"></i> Absent
+                    </button>
+                  </div>
+                </div>
+
+                <!-- More attendance rows would be added dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notices Tab -->
+        <div id="notices" class="tab-content">
+          <div class="notice-form">
+            <h3 style="margin-bottom: 20px;">Send New Notice</h3>
+            <form id="noticeForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="noticeTitle">Notice Title</label>
+                  <input type="text" id="noticeTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="noticeRecipients">Send To</label>
+                  <select id="noticeRecipients" class="form-control" required>
+                    <option value="">Select Recipients</option>
+                    <option value="nursery-a-parents">Nursery A Parents</option>
+                    <option value="nursery-b-parents">Nursery B Parents</option>
+                    <option value="all-my-parents">All My Class Parents</option>
+                    <option value="admin">School Admin</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="noticeContent">Notice Content</label>
+                <textarea id="noticeContent" class="form-control" rows="5" placeholder="Enter notice details..." required></textarea>
+              </div>
+              
+              <div class="notice-preview" style="display: none;">
+                <h4>Preview:</h4>
+                <div id="previewContent"></div>
+              </div>
+              
+              <div style="display: flex; gap: 15px;">
+                <button type="button" class="btn btn-secondary" onclick="previewNotice()">
+                  <i class="fas fa-eye"></i> Preview
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-paper-plane"></i> Send Notice
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Other tabs would continue with similar structure -->
+        <div id="grades" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Student Grades</div>
+            </div>
+            <div class="card-content">
+              <p>Grade management and assessment tools will be displayed here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="messages" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Parent Messages</div>
+            </div>
+            <div class="card-content">
+              <p>Parent communication and messaging system will be displayed here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="events" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">School Events</div>
+            </div>
+            <div class="card-content">
+              <p>Event planning and management tools will be displayed here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="materials" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Teaching Materials</div>
+            </div>
+            <div class="card-content">
+              <p>Educational resources and materials library will be displayed here.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="schedule" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Class Schedule</div>
+            </div>
+            <div class="card-content">
+              <p>Weekly schedule and timetable will be displayed here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Homework Assignment Modal -->
+  <div id="homeworkModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Quick Homework Assignment</h3>
+        <button class="modal-close" onclick="closeModal('homeworkModal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <form>
+        <div class="form-group">
+          <label>Class & Subject</label>
+          <select class="form-control" required>
+            <option>Nursery A - Mathematics</option>
+            <option>Nursery A - English</option>
+            <option>Nursery B - Arts & Crafts</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Quick Assignment</label>
+          <textarea class="form-control" rows="3" placeholder="Enter homework details..."></textarea>
+        </div>
+        
+        <div style="text-align: center;">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Assign Now
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('homeworkModal')">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notice Modal -->
+  <div id="noticeModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Send Quick Notice</h3>
+        <button class="modal-close" onclick="closeModal('noticeModal')">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <form>
+        <div class="form-group">
+          <label>Notice Title</label>
+          <input type="text" class="form-control" placeholder="Enter notice title..." required>
+        </div>
+        
+        <div class="form-group">
+          <label>Recipients</label>
+          <select class="form-control" required>
+            <option>All My Class Parents</option>
+            <option>Specific Student Parents</option>
+            <option>School Administration</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Message</label>
+          <textarea class="form-control" rows="4" placeholder="Enter notice message..."></textarea>
+        </div>
+        
+        <div style="text-align: center;">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Send Notice
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="closeModal('noticeModal')">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Check authentication
+    if (!localStorage.getItem('userRole') || localStorage.getItem('userRole') !== 'teacher') {
+      window.location.href = 'login.html';
+    }
+
+    // Sidebar toggle
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const mainContent = document.getElementById('mainContent');
+      
+      if (window.innerWidth <= 1024) {
+        sidebar.classList.toggle('mobile-open');
+      } else {
+        sidebar.classList.toggle('collapsed');
+        mainContent.classList.toggle('expanded');
+      }
+    }
+
+    // Tab switching
+    function showTab(tabName) {
+      // Hide all tab contents
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      // Remove active class from all menu items
+      document.querySelectorAll('.menu-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // Show selected tab
+      document.getElementById(tabName).classList.add('active');
+      
+      // Add active class to clicked menu item
+      event.target.closest('.menu-item').classList.add('active');
+      
+      // Update page title
+      const pageTitles = {
+        'dashboard': 'Teacher Dashboard',
+        'students': 'My Students',
+        'homework': 'Homework Management',
+        'attendance': 'Attendance',
+        'grades': 'Grades',
+        'notices': 'Notices',
+        'messages': 'Messages',
+        'events': 'Events',
+        'materials': 'Materials',
+        'schedule': 'Schedule'
+      };
+      
+      document.querySelector('.page-title').textContent = pageTitles[tabName] || 'Teacher Dashboard';
+    }
+
+    // Attendance marking
+    function markAttendance(button, status) {
+      const row = button.closest('.attendance-row');
+      const buttons = row.querySelectorAll('.attendance-btn');
+      
+      buttons.forEach(btn => btn.classList.remove('selected'));
+      button.classList.add('selected');
+    }
+
+    // Homework form submission
+    document.getElementById('homeworkForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const homework = {
+        class: document.getElementById('hwClass').value,
+        subject: document.getElementById('hwSubject').value,
+        dueDate: document.getElementById('hwDueDate').value,
+        description: document.getElementById('hwDescription').value,
+        assignedDate: new Date().toISOString().split('T')[0]
+      };
+      
+      // Add to homework list
+      addHomeworkToList(homework);
+      
+      // Reset form
+      this.reset();
+      
+      alert('Homework assigned successfully!');
+    });
+
+    // Add homework to list
+    function addHomeworkToList(homework) {
+      const homeworkList = document.getElementById('homeworkList');
+      const homeworkItem = document.createElement('div');
+      homeworkItem.className = 'homework-item';
+      
+      homeworkItem.innerHTML = `
+        <div class="homework-header">
+          <div class="homework-subject">${homework.subject} - ${homework.class}</div>
+          <div class="homework-date">Today</div>
+        </div>
+        <div class="homework-description">
+          ${homework.description}
+        </div>
+        <div class="homework-footer">
+          <div class="due-date">Due: ${new Date(homework.dueDate).toLocaleDateString()}</div>
+          <div class="homework-actions">
+            <button class="btn btn-secondary btn-small">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="btn btn-warning btn-small">
+              <i class="fas fa-bell"></i> Remind
+            </button>
+          </div>
+        </div>
+      `;
+      
+      homeworkList.prepend(homeworkItem);
+    }
+
+    // Notice preview
+    function previewNotice() {
+      const title = document.getElementById('noticeTitle').value;
+      const content = document.getElementById('noticeContent').value;
+      const recipients = document.getElementById('noticeRecipients').value;
+      
+      if (!title || !content) {
+        alert('Please fill in title and content first.');
+        return;
+      }
+      
+      const preview = document.querySelector('.notice-preview');
+      const previewContent = document.getElementById('previewContent');
+      
+      previewContent.innerHTML = `
+        <h4>${title}</h4>
+        <p><strong>To:</strong> ${recipients}</p>
+        <p><strong>From:</strong> Mrs. Sarah Johnson</p>
+        <p><strong>Date:</strong> ${new Date().toLocaleDateString()}</p>
+        <hr>
+        <p>${content}</p>
+      `;
+      
+      preview.style.display = 'block';
+    }
+
+    // Notice form submission
+    document.getElementById('noticeForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const title = document.getElementById('noticeTitle').value;
+      const content = document.getElementById('noticeContent').value;
+      const recipients = document.getElementById('noticeRecipients').value;
+      
+      // Simulate sending notice
+      alert(`Notice "${title}" sent successfully to ${recipients}!`);
+      
+      // Reset form
+      this.reset();
+      document.querySelector('.notice-preview').style.display = 'none';
+    });
+
+    // Modal functions
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'block';
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+      }
+    }
+
+    // Logout function
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('userRole');
+        localStorage.removeItem('username');
+        localStorage.removeItem('loginTime');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Responsive handling
+    window.addEventListener('resize', () => {
+      const sidebar = document.getElementById('sidebar');
+      
+      if (window.innerWidth > 1024) {
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+
+    // Initialize dashboard
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Teacher Dashboard loaded successfully');
+      
+      // Set default due date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('hwDueDate').value = tomorrow.toISOString().split('T')[0];
+    });
+  </script>
+</body>
+</html>

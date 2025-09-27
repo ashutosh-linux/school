@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intech Kids Play School - Welcome</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --secondary: #4ECDC4;
+      --accent: #ffe66d;
+      --sky: #7ed6df;
+      --green: #43e97b;
+      --purple: #a29bfe;
+      --white: #fff;
+      --dark: #22223b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe66d 0%, #ff6b6b 50%, #4ECDC4 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Header Styles */
+    .header {
+      background: linear-gradient(135deg, rgba(34, 34, 59, 0.95) 0%, rgba(34, 34, 59, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header.scrolled {
+      background: rgba(34, 34, 59, 0.98);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-family: 'Baloo 2', cursive;
+      animation: slideInLeft 1s ease-out;
+    }
+
+    .logo img {
+      height: 60px;
+      width: 60px;
+      margin-right: 15px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover img {
+      transform: rotate(360deg) scale(1.1);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav a:hover::before {
+      left: 100%;
+    }
+
+    .nav a:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+    }
+
+    .nav a.active {
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    .nav a.login-link {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: white;
+      margin-left: 30px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      animation: pulse 2s infinite;
+    }
+
+    .nav a.login-link:hover {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(78, 205, 196, 0.4);
+      border-color: var(--accent);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .mobile-menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 60px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" style="stop-color:rgba(255,255,255,0.1)"/><stop offset="100%" style="stop-color:rgba(255,255,255,0)"/></radialGradient></defs><circle cx="200" cy="300" r="150" fill="url(%23a)" opacity="0.3"/><circle cx="800" cy="200" r="200" fill="url(%23a)" opacity="0.2"/><circle cx="600" cy="700" r="180" fill="url(%23a)" opacity="0.25"/></svg>');
+      background-size: cover;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-logo {
+      margin-bottom: 30px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .hero-logo img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      box-shadow: 0 20px 60px rgba(255, 107, 107, 0.3);
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-logo:hover img {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .hero h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--white), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      animation: fadeInUp 1s ease-out 0.5s both;
+    }
+
+    .hero .subtitle {
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeInUp 1s ease-out 0.7s both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      animation: fadeInUp 1s ease-out 0.9s both;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Features Section */
+    .features {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      padding: 40px 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: fadeInUp 0.8s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:nth-child(1) { animation-delay: 0.1s; }
+    .feature-card:nth-child(2) { animation-delay: 0.2s; }
+    .feature-card:nth-child(3) { animation-delay: 0.3s; }
+    .feature-card:nth-child(4) { animation-delay: 0.4s; }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 107, 107, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .feature-card:hover::before {
+      left: 100%;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      display: block;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .feature-card:nth-child(1) .feature-icon { animation-delay: 0.5s; }
+    .feature-card:nth-child(2) .feature-icon { animation-delay: 1s; }
+    .feature-card:nth-child(3) .feature-icon { animation-delay: 1.5s; }
+    .feature-card:nth-child(4) .feature-icon { animation-delay: 2s; }
+
+    .feature-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 15px;
+      font-family: 'Baloo 2', cursive;
+    }
+
+    .feature-desc {
+      color: #666;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Statistics Section */
+    .stats {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+      backdrop-filter: blur(20px);
+      padding: 60px 20px;
+      margin: 40px 20px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stats-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item {
+      color: white;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      font-family: 'Baloo 2', cursive;
+      margin-bottom: 10px;
+      color: var(--accent);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-label {
+      font-size: 1.2rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* Management System CTA */
+    .management-cta {
+      background: linear-gradient(135deg, rgba(78, 205, 196, 0.1) 0%, rgba(255, 107, 107, 0.1) 50%, rgba(255, 230, 109, 0.1) 100%);
+      backdrop-filter: blur(20px);
+      padding: 80px 20px;
+      margin: 60px 20px;
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .management-cta::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(30deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(30deg); }
+    }
+
+    .cta-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-content {
+      text-align: center;
+      color: white;
+    }
+
+    .cta-icon {
+      font-size: 4rem;
+      color: var(--secondary);
+      margin-bottom: 30px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .management-cta h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'Baloo 2', cursive;
+    }
+
+    .management-cta p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .cta-feature {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .cta-feature:hover {
+      transform: translateY(-10px);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+    }
+
+    .cta-feature i {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .cta-feature span {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .cta-btn {
+      padding: 15px 35px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .cta-btn:hover::before {
+      left: 100%;
+    }
+
+    .cta-btn.primary {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: white;
+      box-shadow: 0 10px 30px rgba(78, 205, 196, 0.3);
+    }
+
+    .cta-btn.primary:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(78, 205, 196, 0.4);
+    }
+
+    .cta-btn.secondary {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(10px);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-btn.secondary:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+      border-color: var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, rgba(34, 34, 59, 0.95) 0%, rgba(34, 34, 59, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(34, 34, 59, 0.98);
+        flex-direction: column;
+        padding: 20px;
+        backdrop-filter: blur(20px);
+      }
+
+      .nav.active {
+        display: flex;
+      }
+
+      .nav a {
+        margin: 10px 0;
+        text-align: center;
+      }
+
+      .nav a.login-link {
+        margin-left: 0;
+        margin-top: 20px;
+        border: 2px solid var(--accent);
+      }
+
+      .mobile-menu-toggle {
+        display: flex;
+      }
+
+      .mobile-menu-toggle.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+      }
+
+      .mobile-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .mobile-menu-toggle.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.2rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .features {
+        padding: 60px 20px;
+        gap: 30px;
+      }
+
+      .feature-card {
+        padding: 30px 20px;
+      }
+
+      .management-cta h2 {
+        font-size: 2rem;
+      }
+
+      .management-cta p {
+        font-size: 1rem;
+      }
+
+      .cta-features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cta-btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+
+    /* Scroll animations */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease-out;
+    }
+
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="School Logo">
+      <span>INTECH KIDS PLAY SCHOOL</span>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+      <a href="login.html" class="login-link">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+    </nav>
+    <div class="mobile-menu-toggle" id="mobileMenuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-logo">
+        <img src="imgage.gif" alt="School Logo">
+      </div>
+      <h1>Intech Kids Play School</h1>
+      <p class="subtitle">
+        Welcome to a world of joy, creativity, and growth!<br>
+        Where every little star shines bright.<br>
+        <strong>📍 Bandhu Bazar, Sohsarai (Nalanda)</strong>
+      </p>
+      <div class="hero-buttons">
+        <a href="admissionform.html" class="btn btn-primary">
+          <i class="fas fa-graduation-cap"></i> Apply Now
+        </a>
+        <a href="gallrey.html" class="btn btn-secondary">
+          <i class="fas fa-images"></i> View Gallery
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats fade-in-up">
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-number" data-count="350">0</div>
+        <div class="stat-label">Happy Students</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="20">0</div>
+        <div class="stat-label">Qualified Teachers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="11">0</div>
+        <div class="stat-label">Years of Excellence</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-count="100">0</div>
+        <div class="stat-label">Success Rate %</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card fade-in-up">
+      <span class="feature-icon">🏫</span>
+      <div class="feature-title">Safe & Secure Campus</div>
+      <div class="feature-desc">Spacious, safe environment with loving supervision at every step. CCTV monitoring and secure entry systems ensure your child's safety.</div>
+    </div>
+    <div class="feature-card fade-in-up">
+      <span class="feature-icon">🎨</span>
+      <div class="feature-title">Creative Learning</div>
+      <div class="feature-desc">Fun activities, art, and play-based learning for bright beginnings. Interactive workshops and creative sessions to spark imagination.</div>
+    </div>
+    <div class="feature-card fade-in-up">
+      <span class="feature-icon">👩‍🏫</span>
+      <div class="feature-title">Caring Teachers</div>
+      <div class="feature-desc">Friendly, qualified educators who nurture every child's talent. Experienced staff with child psychology training and passion for teaching.</div>
+    </div>
+    <div class="feature-card fade-in-up">
+      <span class="feature-icon">🎉</span>
+      <div class="feature-title">Playful Activities</div>
+      <div class="feature-desc">Festivals, events, and games that spark smiles and confidence! Regular celebrations and interactive programs for holistic development.</div>
+    </div>
+  </section>
+
+  <!-- School Management System CTA -->
+  <section class="management-cta fade-in-up">
+    <div class="cta-container">
+      <div class="cta-content">
+        <div class="cta-icon">
+          <i class="fas fa-laptop-code"></i>
+        </div>
+        <h2>Digital School Management System</h2>
+        <p>Experience our comprehensive online portal for seamless communication between school, parents, and teachers. Manage academics, fees, homework, and more!</p>
+        
+        <div class="cta-features">
+          <div class="cta-feature">
+            <i class="fas fa-user-tie"></i>
+            <span>Admin Dashboard</span>
+          </div>
+          <div class="cta-feature">
+            <i class="fas fa-user-friends"></i>
+            <span>Parent Portal</span>
+          </div>
+          <div class="cta-feature">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>Teacher Panel</span>
+          </div>
+        </div>
+
+        <div class="cta-buttons">
+          <a href="login.html" class="cta-btn primary">
+            <i class="fas fa-sign-in-alt"></i>
+            Access Portal
+          </a>
+          <a href="about.html" class="cta-btn secondary">
+            <i class="fas fa-info-circle"></i>
+            Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Intech Kids Play School &bull; All rights reserved</p>
+    <p style="margin-top: 10px; opacity: 0.8;">
+      <i class="fas fa-phone"></i> +91-9470445172 &nbsp;&nbsp;
+      <i class="fas fa-envelope"></i> intechnalanda@gmail.com &nbsp;&nbsp;
+      <i class="fas fa-map-marker-alt"></i> Bandhu Bazar, Sohsarai, Nalanda
+    </p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const nav = document.getElementById('nav');
+
+    mobileMenuToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      mobileMenuToggle.classList.toggle('active');
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Animated counter for statistics
+    function animateCounter(element) {
+      const target = parseInt(element.getAttribute('data-count'));
+      const increment = target / 100;
+      let current = 0;
+
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        element.textContent = Math.floor(current);
+      }, 30);
+    }
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          
+          // Animate counters when stats section comes into view
+          if (entry.target.classList.contains('stats')) {
+            const counters = entry.target.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+              animateCounter(counter);
+            });
+          }
+        }
+      });
+    }, observerOptions);
+
+    // Observe all fade-in-up elements
+    document.querySelectorAll('.fade-in-up').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Add parallax effect to hero background
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+      }
+    });
+
+    // Add interactive hover effects
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-15px) scale(1.02)';
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) scale(1)';
+      });
+    });
+
+    // Dynamic background particles (simple version)
+    function createParticle() {
+      const particle = document.createElement('div');
+      particle.style.cssText = `
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: -1;
+        animation: float 6s linear infinite;
+      `;
+      
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.animationDelay = Math.random() * 6 + 's';
+      
+      document.body.appendChild(particle);
+      
+      setTimeout(() => {
+        particle.remove();
+      }, 6000);
+    }
+
+    // Create particles periodically
+    setInterval(createParticle, 500);
+
+    // Add CSS animation for particles
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes float {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

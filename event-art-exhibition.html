@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Art Exhibition – Intech Kids Play School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #9C27B0;
+      --accent: #E91E63;
+      --dark: #22223b;
+      --light-bg: #fff9ec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #E91E63 0%, #9C27B0 50%, #673AB7 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      background-color: #333;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      color: #E91E63;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 20px;
+      background: white;
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .event-hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      margin: 20px;
+      border-radius: 25px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeInUp 1s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-hero::before {
+      content: '🎨✨🖼️🌈';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3em;
+      opacity: 0.1;
+      animation: fadeInUp 2s ease-out 0.5s both;
+    }
+
+    .event-hero h1 {
+      font-size: 3.2em;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-date-venue {
+      font-size: 1.2em;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .event-description {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1em;
+    }
+
+    .art-categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .category-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      border-top: 5px solid var(--primary);
+    }
+
+    .category-card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .exhibition-info {
+      background: white;
+      margin: 20px;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .exhibition-info h2 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .info-item {
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 15px;
+    }
+
+    .info-item h4 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .photo-gallery {
+      padding: 40px 20px;
+    }
+
+    .photo-gallery h2 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+      border: 3px solid white;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    .artist-spotlight {
+      background: white;
+      margin: 20px;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .artist-spotlight h2 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .artist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .artist-card {
+      text-align: center;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 15px;
+    }
+
+    .artist-card h4 {
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #333;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="Logo">
+      <span>INTECH KIDS PLAY SCHOOL</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <a href="gallrey.html" class="back-button">← Back to Gallery</a>
+
+  <section class="event-hero">
+    <h1>🎨 Creative Art Exhibition</h1>
+    <div class="event-date-venue">
+      <strong>Date:</strong> January 20, 2025 | <strong>Time:</strong> 10:00 AM - 5:00 PM<br>
+      <strong>Venue:</strong> Intech Kids Play School Art Gallery & Classrooms
+    </div>
+    <div class="event-description">
+      <p>Discover the incredible creativity of our young artists! Our Creative Art Exhibition showcases the amazing artwork, crafts, and creative projects created by our students. From colorful paintings to imaginative sculptures, witness the artistic journey of our budding artists.</p>
+    </div>
+  </section>
+
+  <section class="art-categories">
+    <div class="category-card">
+      <h3>🖼️ Paintings & Drawings</h3>
+      <p>Watercolor paintings, crayon drawings, finger paintings, and sketches showing the colorful imagination of our young artists.</p>
+    </div>
+
+    <div class="category-card">
+      <h3>🏺 Sculptures & Crafts</h3>
+      <p>Clay sculptures, paper crafts, recycled material art, and 3D creations demonstrating hands-on creativity and environmental awareness.</p>
+    </div>
+
+    <div class="category-card">
+      <h3>✂️ Paper Art & Collages</h3>
+      <p>Paper cutting art, collages, origami, and mixed media artwork showing precision and attention to detail.</p>
+    </div>
+
+    <div class="category-card">
+      <h3>🌈 Theme-based Art</h3>
+      <p>Seasonal artwork, festival decorations, nature-inspired creations, and story-based illustrations.</p>
+    </div>
+  </section>
+
+  <section class="exhibition-info">
+    <h2>📋 Exhibition Details</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <h4>🎯 Age Groups</h4>
+        <p>Separate sections for ages 3-4, 4-5, and 5-6 years showcasing age-appropriate artistic development</p>
+      </div>
+      <div class="info-item">
+        <h4>🏆 Awards</h4>
+        <p>Special recognition for creativity, effort, and improvement in various art categories</p>
+      </div>
+      <div class="info-item">
+        <h4>🎪 Interactive Zone</h4>
+        <p>Live art demonstration, face painting, and hands-on art activities for visitors</p>
+      </div>
+      <div class="info-item">
+        <h4>🛍️ Art Sale</h4>
+        <p>Selected artworks available for purchase with proceeds supporting school art supplies</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="artist-spotlight">
+    <h2>⭐ Featured Young Artists</h2>
+    <div class="artist-grid">
+      <div class="artist-card">
+        <h4>Emma (Age 5)</h4>
+        <p>"Butterfly Garden" - Watercolor masterpiece showing incredible attention to color harmony</p>
+      </div>
+      <div class="artist-card">
+        <h4>Arjun (Age 4)</h4>
+        <p>"Robot Friends" - Creative sculpture using recycled materials with moving parts</p>
+      </div>
+      <div class="artist-card">
+        <h4>Sophia (Age 6)</h4>
+        <p>"My Family Tree" - Beautiful collage combining family photos with nature elements</p>
+      </div>
+      <div class="artist-card">
+        <h4>Ryan (Age 3)</h4>
+        <p>"Rainbow Fish" - Colorful finger painting showing excellent motor skill development</p>
+      </div>
+      <div class="artist-card">
+        <h4>Priya (Age 5)</h4>
+        <p>"Castle in Clouds" - Imaginative mixed media artwork with 3D elements</p>
+      </div>
+      <div class="artist-card">
+        <h4>Oliver (Age 4)</h4>
+        <p>"Animal Parade" - Series of clay animals showing storytelling through art</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo-gallery">
+    <h2>📸 Exhibition Highlights</h2>
+    <div class="photo-grid">
+      <img src="gallery8.jpg" alt="Art Exhibition Display">
+      <img src="gallery5.jpg" alt="Creative Workshop">
+      <img src="gallery3.jpg" alt="Students with Artwork">
+      <img src="gallery1.jpg" alt="Art Activities">
+      <img src="gallery2.jpg" alt="Parents Viewing Exhibition">
+      <img src="gallery6.jpg" alt="Interactive Art Zone">
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Intech Kids Play School • All rights reserved<br>
+    <small>For art program information, contact us at arts@intechkids.com</small>
+  </footer>
+
+</body>
+
+</html>

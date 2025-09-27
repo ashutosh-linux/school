@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admission Form - Intech Kids Play School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --secondary: #4ECDC4;
+      --accent: #ffe66d;
+      --success: #43e97b;
+      --warning: #f39c12;
+      --danger: #e74c3c;
+      --white: #fff;
+      --dark: #22223b;
+      --light-gray: #f8f9fa;
+      --border: #e9ecef;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe66d 0%, #ff6b6b 50%, #4ECDC4 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Header Styles */
+    .header {
+      background: linear-gradient(135deg, rgba(34, 34, 59, 0.95) 0%, rgba(34, 34, 59, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-family: 'Baloo 2', cursive;
+    }
+
+    .logo img {
+      height: 60px;
+      width: 60px;
+      margin-right: 15px;
+      border-radius: 50%;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .nav a:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .nav a.active {
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    .nav a.login-link {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: white;
+      margin-left: 30px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      animation: pulse 2s infinite;
+    }
+
+    .nav a.login-link:hover {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(78, 205, 196, 0.4);
+      border-color: var(--accent);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 120px 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--white), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Form Container */
+    .form-container {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeInUp 1s ease-out 0.3s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-container::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+      background-size: 200% 200%;
+      border-radius: 25px;
+      z-index: -1;
+      animation: gradientMove 4s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .form-header h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 15px;
+    }
+
+    .form-header p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    /* Form Styles */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .form-section {
+      background: rgba(248, 249, 250, 0.8);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .form-section:hover {
+      background: rgba(248, 249, 250, 1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .form-control.error {
+      border-color: var(--danger);
+      animation: shake 0.5s;
+    }
+
+    .form-control.success {
+      border-color: var(--success);
+    }
+
+    .error-message {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .success-message {
+      color: var(--success);
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* Special Input Styles */
+    .input-group {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 1.1rem;
+    }
+
+    .input-group .form-control {
+      padding-left: 50px;
+    }
+
+    /* Checkbox and Radio Styles */
+    .checkbox-group, .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .checkbox-item, .radio-item {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 2px solid transparent;
+      transition: all 0.3s ease;
+    }
+
+    .checkbox-item:hover, .radio-item:hover {
+      background: rgba(255, 107, 107, 0.1);
+      border-color: var(--primary);
+    }
+
+    .checkbox-item input, .radio-item input {
+      margin-right: 10px;
+      transform: scale(1.2);
+    }
+
+    /* File Upload */
+    .file-upload {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .file-upload input[type="file"] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .file-upload-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      border: 2px dashed var(--border);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #666;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .file-upload:hover .file-upload-btn {
+      border-color: var(--primary);
+      background: rgba(255, 107, 107, 0.05);
+      color: var(--primary);
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .progress-step {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .progress-step::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--border);
+      z-index: 1;
+    }
+
+    .progress-step.active::before {
+      background: var(--primary);
+    }
+
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    .progress-step.active .step-circle {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .progress-step.completed .step-circle {
+      background: var(--success);
+      color: white;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(108, 117, 125, 0.1);
+      color: var(--dark);
+      border: 2px solid var(--border);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Success Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 50px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      color: var(--success);
+      margin-bottom: 20px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .form-container {
+        padding: 30px 20px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .btn-group {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .progress-steps {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .progress-step::before {
+        display: none;
+      }
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: none;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="School Logo">
+      <span>INTECH KIDS</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html" class="active">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+      <a href="login.html" class="login-link">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <section class="hero">
+      <h1>Admission Application</h1>
+      <p>Join our loving community of learners. Fill out the form below to begin your child's educational journey with us.</p>
+    </section>
+
+    <div class="form-container">
+      <div class="form-header">
+        <h2>Admission Form</h2>
+        <p>Please fill out all required fields to complete your application.</p>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-steps">
+          <div class="progress-step active">
+            <div class="step-circle">1</div>
+            <span>Student Info</span>
+          </div>
+          <div class="progress-step">
+            <div class="step-circle">2</div>
+            <span>Parent Info</span>
+          </div>
+          <div class="progress-step">
+            <div class="step-circle">3</div>
+            <span>Additional Info</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="admissionForm">
+        <!-- Step 1: Student Information -->
+        <div class="form-step active" id="step1">
+          <div class="form-grid">
+            <div class="form-section">
+              <h3 class="section-title">
+                <i class="fas fa-child"></i>
+                Student Information
+              </h3>
+              
+              <div class="form-group">
+                <label for="studentName">Child's Full Name <span class="required">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-user input-icon"></i>
+                  <input type="text" id="studentName" name="studentName" class="form-control" required>
+                </div>
+                <div class="error-message">Please enter child's full name</div>
+              </div>
+
+              <div class="form-group">
+                <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-calendar input-icon"></i>
+                  <input type="date" id="dateOfBirth" name="dateOfBirth" class="form-control" required>
+                </div>
+                <div class="error-message">Please select date of birth</div>
+              </div>
+
+              <div class="form-group">
+                <label>Gender <span class="required">*</span></label>
+                <div class="radio-group">
+                  <div class="radio-item">
+                    <input type="radio" id="male" name="gender" value="male" required>
+                    <label for="male">Male</label>
+                  </div>
+                  <div class="radio-item">
+                    <input type="radio" id="female" name="gender" value="female" required>
+                    <label for="female">Female</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="class">Preferred Class <span class="required">*</span></label>
+                <select id="class" name="class" class="form-control" required>
+                  <option value="">Select Class</option>
+                  <option value="nursery">Nursery (2-3 years)</option>
+                  <option value="lkg">LKG (3-4 years)</option>
+                  <option value="ukg">UKG (4-5 years)</option>
+                </select>
+                <div class="error-message">Please select a class</div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="section-title">
+                <i class="fas fa-home"></i>
+                Address Details
+              </h3>
+              
+              <div class="form-group">
+                <label for="address">Full Address <span class="required">*</span></label>
+                <textarea id="address" name="address" rows="3" class="form-control" placeholder="Enter complete address" required></textarea>
+                <div class="error-message">Please enter complete address</div>
+              </div>
+
+              <div class="form-group">
+                <label for="city">City <span class="required">*</span></label>
+                <input type="text" id="city" name="city" class="form-control" required>
+                <div class="error-message">Please enter city</div>
+              </div>
+
+              <div class="form-group">
+                <label for="pincode">Pin Code <span class="required">*</span></label>
+                <input type="text" id="pincode" name="pincode" class="form-control" pattern="[0-9]{6}" required>
+                <div class="error-message">Please enter valid 6-digit pin code</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Parent Information -->
+        <div class="form-step" id="step2">
+          <div class="form-grid">
+            <div class="form-section">
+              <h3 class="section-title">
+                <i class="fas fa-male"></i>
+                Father's Information
+              </h3>
+              
+              <div class="form-group">
+                <label for="fatherName">Father's Name <span class="required">*</span></label>
+                <input type="text" id="fatherName" name="fatherName" class="form-control" required>
+                <div class="error-message">Please enter father's name</div>
+              </div>
+
+              <div class="form-group">
+                <label for="fatherPhone">Father's Phone <span class="required">*</span></label>
+                <div class="input-group">
+                  <i class="fas fa-phone input-icon"></i>
+                  <input type="tel" id="fatherPhone" name="fatherPhone" class="form-control" pattern="[0-9]{10}" required>
+                </div>
+                <div class="error-message">Please enter valid 10-digit phone number</div>
+              </div>
+
+              <div class="form-group">
+                <label for="fatherOccupation">Father's Occupation</label>
+                <input type="text" id="fatherOccupation" name="fatherOccupation" class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label for="fatherEmail">Father's Email</label>
+                <div class="input-group">
+                  <i class="fas fa-envelope input-icon"></i>
+                  <input type="email" id="fatherEmail" name="fatherEmail" class="form-control">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="section-title">
+                <i class="fas fa-female"></i>
+                Mother's Information
+              </h3>
+              
+              <div class="form-group">
+                <label for="motherName">Mother's Name <span class="required">*</span></label>
+                <input type="text" id="motherName" name="motherName" class="form-control" required>
+                <div class="error-message">Please enter mother's name</div>
+              </div>
+
+              <div class="form-group">
+                <label for="motherPhone">Mother's Phone</label>
+                <div class="input-group">
+                  <i class="fas fa-phone input-icon"></i>
+                  <input type="tel" id="motherPhone" name="motherPhone" class="form-control" pattern="[0-9]{10}">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="motherOccupation">Mother's Occupation</label>
+                <input type="text" id="motherOccupation" name="motherOccupation" class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label for="motherEmail">Mother's Email</label>
+                <div class="input-group">
+                  <i class="fas fa-envelope input-icon"></i>
+                  <input type="email" id="motherEmail" name="motherEmail" class="form-control">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Additional Information -->
+        <div class="form-step" id="step3">
+          <div class="form-grid">
+            <div class="form-section">
+              <h3 class="section-title">
+                <i class="fas fa-info-circle"></i>
+                Additional Information
+              </h3>
+              
+              <div class="form-group">
+                <label for="previousSchool">Previous School (if any)</label>
+                <input type="text" id="previousSchool" name="previousSchool" class="form-control">
+              </div>
+
+              <div class="form-group">
+                <label for="medicalConditions">Any Medical Conditions/Allergies</label>
+                <textarea id="medicalConditions" name="medicalConditions" rows="3" class="form-control" placeholder="Please mention any medical conditions or allergies"></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="emergencyContact">Emergency Contact Name & Phone <span class="required">*</span></label>
+                <input type="text" id="emergencyContact" name="emergencyContact" class="form-control" placeholder="Name and phone number" required>
+                <div class="error-message">Please provide emergency contact details</div>
+              </div>
+
+              <div class="form-group">
+                <label>How did you hear about us?</label>
+                <div class="checkbox-group">
+                  <div class="checkbox-item">
+                    <input type="checkbox" id="social-media" name="hearAbout" value="social-media">
+                    <label for="social-media">Social Media</label>
+                  </div>
+                  <div class="checkbox-item">
+                    <input type="checkbox" id="friends" name="hearAbout" value="friends">
+                    <label for="friends">Friends/Family</label>
+                  </div>
+                  <div class="checkbox-item">
+                    <input type="checkbox" id="internet" name="hearAbout" value="internet">
+                    <label for="internet">Internet Search</label>
+                  </div>
+                  <div class="checkbox-item">
+                    <input type="checkbox" id="advertisement" name="hearAbout" value="advertisement">
+                    <label for="advertisement">Advertisement</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3 class="section-title">
+                <i class="fas fa-file-upload"></i>
+                Document Upload
+              </h3>
+              
+              <div class="form-group">
+                <label for="photo">Child's Photo</label>
+                <div class="file-upload">
+                  <input type="file" id="photo" name="photo" accept="image/*">
+                  <div class="file-upload-btn">
+                    <i class="fas fa-camera"></i>
+                    <span>Upload Photo</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="birthCertificate">Birth Certificate</label>
+                <div class="file-upload">
+                  <input type="file" id="birthCertificate" name="birthCertificate" accept=".pdf,.jpg,.jpeg,.png">
+                  <div class="file-upload-btn">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>Upload Birth Certificate</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="additionalComments">Additional Comments</label>
+                <textarea id="additionalComments" name="additionalComments" rows="4" class="form-control" placeholder="Any additional information you'd like to share"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" id="prevBtn" class="btn btn-secondary" style="display: none;">
+            <i class="fas fa-arrow-left"></i>
+            Previous
+          </button>
+          <button type="button" id="nextBtn" class="btn btn-primary">
+            Next
+            <i class="fas fa-arrow-right"></i>
+          </button>
+          <button type="submit" id="submitBtn" class="btn btn-primary" style="display: none;">
+            <i class="fas fa-paper-plane"></i>
+            Submit Application
+          </button>
+        </div>
+
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Submitting your application...</p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2>Application Submitted Successfully!</h2>
+      <p>Thank you for your interest in Intech Kids Play School. We will review your application and contact you within 2-3 business days.</p>
+      <button type="button" class="btn btn-primary" onclick="closeModal()">
+        <i class="fas fa-home"></i>
+        Back to Home
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    // Form navigation
+    function showStep(step) {
+      // Hide all steps
+      document.querySelectorAll('.form-step').forEach(s => s.style.display = 'none');
+      document.querySelectorAll('.progress-step').forEach(s => s.classList.remove('active'));
+      
+      // Show current step
+      document.getElementById(`step${step}`).style.display = 'block';
+      document.querySelector(`.progress-step:nth-child(${step})`).classList.add('active');
+      
+      // Update button visibility
+      document.getElementById('prevBtn').style.display = step === 1 ? 'none' : 'inline-flex';
+      document.getElementById('nextBtn').style.display = step === totalSteps ? 'none' : 'inline-flex';
+      document.getElementById('submitBtn').style.display = step === totalSteps ? 'inline-flex' : 'none';
+      
+      // Mark completed steps
+      for (let i = 1; i < step; i++) {
+        document.querySelector(`.progress-step:nth-child(${i})`).classList.add('completed');
+      }
+    }
+
+    // Next button
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      if (validateStep(currentStep)) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    });
+
+    // Previous button
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentStep--;
+      showStep(currentStep);
+    });
+
+    // Form validation
+    function validateStep(step) {
+      const currentStepElement = document.getElementById(`step${step}`);
+      const requiredFields = currentStepElement.querySelectorAll('[required]');
+      let isValid = true;
+
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          showError(field, field.nextElementSibling);
+          isValid = false;
+        } else {
+          showSuccess(field, field.nextElementSibling);
+        }
+      });
+
+      return isValid;
+    }
+
+    function showError(field, errorElement) {
+      field.classList.add('error');
+      field.classList.remove('success');
+      if (errorElement && errorElement.classList.contains('error-message')) {
+        errorElement.style.display = 'block';
+      }
+    }
+
+    function showSuccess(field, errorElement) {
+      field.classList.add('success');
+      field.classList.remove('error');
+      if (errorElement && errorElement.classList.contains('error-message')) {
+        errorElement.style.display = 'none';
+      }
+    }
+
+    // Real-time validation
+    document.querySelectorAll('.form-control').forEach(field => {
+      field.addEventListener('blur', () => {
+        if (field.hasAttribute('required') && field.value.trim()) {
+          showSuccess(field, field.parentElement.nextElementSibling || field.nextElementSibling);
+        }
+      });
+
+      field.addEventListener('input', () => {
+        if (field.classList.contains('error') && field.value.trim()) {
+          field.classList.remove('error');
+          const errorElement = field.parentElement.nextElementSibling || field.nextElementSibling;
+          if (errorElement && errorElement.classList.contains('error-message')) {
+            errorElement.style.display = 'none';
+          }
+        }
+      });
+    });
+
+    // Form submission
+    document.getElementById('admissionForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (!validateStep(3)) return;
+
+      // Show loading
+      document.querySelector('.loading').style.display = 'block';
+      document.getElementById('submitBtn').disabled = true;
+
+      // Simulate form submission
+      setTimeout(() => {
+        document.querySelector('.loading').style.display = 'none';
+        document.getElementById('successModal').style.display = 'block';
+      }, 2000);
+    });
+
+    // File upload feedback
+    document.querySelectorAll('input[type="file"]').forEach(input => {
+      input.addEventListener('change', (e) => {
+        const fileName = e.target.files[0]?.name;
+        const button = e.target.nextElementSibling;
+        if (fileName) {
+          button.innerHTML = `<i class="fas fa-check"></i> <span>${fileName}</span>`;
+          button.style.background = 'rgba(67, 233, 123, 0.1)';
+          button.style.borderColor = 'var(--success)';
+          button.style.color = 'var(--success)';
+        }
+      });
+    });
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('successModal').style.display = 'none';
+      window.location.href = 'index.html';
+    }
+
+    // Initialize
+    showStep(1);
+
+    // Phone number formatting
+    document.querySelectorAll('input[type="tel"]').forEach(input => {
+      input.addEventListener('input', (e) => {
+        e.target.value = e.target.value.replace(/\D/g, '');
+      });
+    });
+
+    // Pin code formatting
+    document.getElementById('pincode').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    });
+
+    // Auto-calculate age from DOB
+    document.getElementById('dateOfBirth').addEventListener('change', (e) => {
+      const birthDate = new Date(e.target.value);
+      const today = new Date();
+      const age = today.getFullYear() - birthDate.getFullYear();
+      
+      // Auto-suggest class based on age
+      const classSelect = document.getElementById('class');
+      if (age <= 3) {
+        classSelect.value = 'nursery';
+      } else if (age <= 4) {
+        classSelect.value = 'lkg';
+      } else if (age <= 5) {
+        classSelect.value = 'ukg';
+      }
+    });
+
+    // Add smooth scrolling to form sections
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // Scroll to top on step change
+    document.getElementById('nextBtn').addEventListener('click', scrollToTop);
+    document.getElementById('prevBtn').addEventListener('click', scrollToTop);
+  </script>
+</body>
+</html>

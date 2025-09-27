@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Day Championship – Intech Kids Play School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #4CAF50;
+      --secondary: #2196F3;
+      --accent: #FFC107;
+      --dark: #22223b;
+      --light-bg: #fff9ec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #4CAF50 0%, #2196F3 50%, #FFC107 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.9); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .header {
+      background-color: #333;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .back-button {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 20px;
+      background: white;
+      color: #2196F3;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .event-hero {
+      text-align: center;
+      padding: 60px 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      margin: 20px;
+      border-radius: 25px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeInUp 1s ease-out;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-hero::before {
+      content: '🏆⚽🏃‍♂️🥇';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 4em;
+      opacity: 0.1;
+      animation: bounceIn 2s ease-out 0.5s both;
+    }
+
+    .event-hero h1 {
+      font-size: 3.2em;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+      animation: slideInLeft 1.2s ease-out 0.3s both;
+    }
+
+    .event-date-venue {
+      font-size: 1.2em;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .event-description {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1em;
+    }
+
+    .event-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .detail-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .detail-card h3 {
+      color: #4CAF50;
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .sports-schedule {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      margin: 40px 20px;
+      padding: 50px 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: slideInRight 1s ease-out;
+    }
+
+    .sports-schedule h2 {
+      font-size: 2.5em;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 auto;
+      max-width: 900px;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      padding: 18px 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .schedule-table th {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 600;
+      font-size: 1.1em;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .schedule-table tr {
+      background: rgba(255, 255, 255, 0.8);
+      transition: all 0.3s ease;
+    }
+
+    .schedule-table tr:hover {
+      background: rgba(76, 175, 80, 0.1);
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .schedule-table td {
+      font-size: 1em;
+      color: #333;
+    }
+
+    .schedule-table tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .photo-gallery {
+      padding: 40px 20px;
+    }
+
+    .photo-gallery h2 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #333;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="Logo">
+      <span>INTECH KIDS PLAY SCHOOL</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <a href="gallrey.html" class="back-button">← Back to Gallery</a>
+
+  <section class="event-hero">
+    <h1>🏆 Sports Day Championship</h1>
+    <div class="event-date-venue">
+      <strong>Date:</strong> February 28, 2025 | <strong>Time:</strong> 9:00 AM - 4:00 PM<br>
+      <strong>Venue:</strong> Intech Kids Play School Sports Ground
+    </div>
+    <div class="event-description">
+      <p>Get ready for an action-packed Sports Day Championship! Our young athletes will compete in various sports activities designed for different age groups. This event promotes physical fitness, teamwork, and healthy competition among our students.</p>
+    </div>
+  </section>
+
+  <section class="event-details">
+    <div class="detail-card">
+      <h3>🏃‍♂️ Running Events</h3>
+      <p>Sprint races, relay races, and fun runs for different age categories. Every child gets to participate and showcase their speed and stamina.</p>
+    </div>
+
+    <div class="detail-card">
+      <h3>🤸‍♀️ Field Activities</h3>
+      <p>Long jump, ball throwing, obstacle courses, and coordination games designed to develop motor skills and physical abilities.</p>
+    </div>
+
+    <div class="detail-card">
+      <h3>🏐 Team Sports</h3>
+      <p>Mini football, basketball shooting, volleyball, and team relay competitions that promote cooperation and sportsmanship.</p>
+    </div>
+
+    <div class="detail-card">
+      <h3>🎯 Fun Games</h3>
+      <p>Sack race, three-legged race, musical chairs, and various entertaining games that combine fun with physical activity.</p>
+    </div>
+  </section>
+
+  <section class="sports-schedule">
+    <h2>📅 Sports Day Schedule</h2>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Age Group</th>
+          <th>Activity</th>
+          <th>Venue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>9:00 AM</td>
+          <td>All Groups</td>
+          <td>Opening Ceremony & Warm-up</td>
+          <td>Main Ground</td>
+        </tr>
+        <tr>
+          <td>9:30 AM</td>
+          <td>3-4 Years</td>
+          <td>Fun Races & Games</td>
+          <td>Playground Area</td>
+        </tr>
+        <tr>
+          <td>10:30 AM</td>
+          <td>4-5 Years</td>
+          <td>Sprint & Relay Races</td>
+          <td>Track Area</td>
+        </tr>
+        <tr>
+          <td>11:30 AM</td>
+          <td>All Groups</td>
+          <td>Refreshment Break</td>
+          <td>Cafeteria</td>
+        </tr>
+        <tr>
+          <td>12:00 PM</td>
+          <td>5-6 Years</td>
+          <td>Field Events</td>
+          <td>Field Area</td>
+        </tr>
+        <tr>
+          <td>1:00 PM</td>
+          <td>All Groups</td>
+          <td>Lunch Break</td>
+          <td>Cafeteria</td>
+        </tr>
+        <tr>
+          <td>2:00 PM</td>
+          <td>Mixed Groups</td>
+          <td>Team Sports</td>
+          <td>Sports Courts</td>
+        </tr>
+        <tr>
+          <td>3:00 PM</td>
+          <td>Parents & Kids</td>
+          <td>Parent-Child Games</td>
+          <td>Main Ground</td>
+        </tr>
+        <tr>
+          <td>3:30 PM</td>
+          <td>All Groups</td>
+          <td>Prize Distribution</td>
+          <td>Main Ground</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="photo-gallery">
+    <h2>📸 Sports Day Memories</h2>
+    <div class="photo-grid">
+      <img src="gallery4.jpg" alt="Running Race">
+      <img src="gallery6.jpg" alt="Kids Playing Sports">
+      <img src="gallery1.jpg" alt="Team Activities">
+      <img src="gallery2.jpg" alt="Award Ceremony">
+      <img src="gallery3.jpg" alt="Group Celebration">
+      <img src="gallery5.jpg" alt="Fun Games">
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Intech Kids Play School • All rights reserved<br>
+    <small>For sports day inquiries, contact us at sports@intechkids.com</small>
+  </footer>
+
+</body>
+
+</html>

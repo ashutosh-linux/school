@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Workshop Series – Intech Kids Play School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #FF9800;
+      --accent: #FFC107;
+      --dark: #22223b;
+      --light-bg: #fff9ec;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #FFC107 0%, #FF9800 50%, #FF5722 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      background-color: #333;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-weight: bold;
+    }
+
+    .nav a:hover {
+      color: var(--accent);
+    }
+
+    .back-button {
+      display: inline-block;
+      margin: 20px;
+      padding: 10px 20px;
+      background: white;
+      color: var(--primary);
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .event-hero {
+      text-align: center;
+      padding: 40px 20px;
+      background: white;
+      margin: 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .event-hero h1 {
+      font-size: 2.5em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .event-date-venue {
+      font-size: 1.2em;
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .event-description {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1em;
+    }
+
+    .workshop-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .workshop-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      border-top: 5px solid var(--primary);
+      transition: transform 0.3s ease;
+    }
+
+    .workshop-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .workshop-card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .weekly-schedule {
+      background: white;
+      margin: 20px;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .weekly-schedule h2 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .day-schedule {
+      background: #f9f9f9;
+      padding: 25px;
+      border-radius: 15px;
+      border-left: 5px solid var(--accent);
+    }
+
+    .day-schedule h4 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.2em;
+    }
+
+    .activity-list {
+      list-style: none;
+    }
+
+    .activity-list li {
+      padding: 8px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .activity-list li::before {
+      content: "🎨";
+      position: absolute;
+      left: 0;
+    }
+
+    .photo-gallery {
+      padding: 40px 20px;
+    }
+
+    .photo-gallery h2 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+      font-size: 2em;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #333;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="Logo">
+      <span>INTECH KIDS PLAY SCHOOL</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+    </nav>
+  </header>
+
+  <a href="gallrey.html" class="back-button">← Back to Gallery</a>
+
+  <section class="event-hero">
+    <h1>🛠️ Creative Workshop Series</h1>
+    <div class="event-date-venue">
+      <strong>Program:</strong> Ongoing Weekly Sessions | <strong>Time:</strong> 3:00 PM - 4:30 PM<br>
+      <strong>Venue:</strong> Intech Kids Play School Creative Arts Room
+    </div>
+    <div class="event-description">
+      <p>Join our exciting Creative Workshop Series where young minds explore, create, and discover through hands-on activities! Our weekly workshops are designed to foster creativity, develop fine motor skills, and encourage artistic expression in a fun and supportive environment.</p>
+    </div>
+  </section>
+
+  <section class="workshop-types">
+    <div class="workshop-card">
+      <h3>🎨 Art & Craft Workshop</h3>
+      <p>Painting, drawing, paper crafts, and mixed media projects. Children learn different art techniques while expressing their creativity freely.</p>
+    </div>
+
+    <div class="workshop-card">
+      <h3>🧱 Building & Construction</h3>
+      <p>LEGO building, block construction, and engineering challenges that develop spatial awareness and problem-solving skills.</p>
+    </div>
+
+    <div class="workshop-card">
+      <h3>🔬 Science Experiments</h3>
+      <p>Safe, fun science experiments that introduce basic scientific concepts through hands-on exploration and discovery.</p>
+    </div>
+
+    <div class="workshop-card">
+      <h3>🍳 Cooking Adventures</h3>
+      <p>Simple cooking and baking activities that teach measurement, following instructions, and healthy eating habits.</p>
+    </div>
+
+    <div class="workshop-card">
+      <h3>🌱 Gardening Workshop</h3>
+      <p>Planting seeds, caring for plants, and learning about nature while developing responsibility and environmental awareness.</p>
+    </div>
+
+    <div class="workshop-card">
+      <h3>📚 Storytelling & Drama</h3>
+      <p>Creative storytelling, puppet shows, and drama activities that enhance language skills and boost confidence.</p>
+    </div>
+  </section>
+
+  <section class="weekly-schedule">
+    <h2>📅 Weekly Workshop Schedule</h2>
+    <div class="schedule-grid">
+      <div class="day-schedule">
+        <h4>Monday - Art & Craft</h4>
+        <ul class="activity-list">
+          <li>Watercolor painting techniques</li>
+          <li>Paper plate crafts</li>
+          <li>Fingerprint art creations</li>
+          <li>Collage making with magazines</li>
+        </ul>
+      </div>
+
+      <div class="day-schedule">
+        <h4>Tuesday - Building Fun</h4>
+        <ul class="activity-list">
+          <li>LEGO free building time</li>
+          <li>Block tower challenges</li>
+          <li>Pattern building exercises</li>
+          <li>3D shape exploration</li>
+        </ul>
+      </div>
+
+      <div class="day-schedule">
+        <h4>Wednesday - Science Lab</h4>
+        <ul class="activity-list">
+          <li>Color mixing experiments</li>
+          <li>Floating and sinking tests</li>
+          <li>Magnifying glass explorations</li>
+          <li>Simple chemistry reactions</li>
+        </ul>
+      </div>
+
+      <div class="day-schedule">
+        <h4>Thursday - Kitchen Fun</h4>
+        <ul class="activity-list">
+          <li>No-bake cookie making</li>
+          <li>Fruit salad preparation</li>
+          <li>Sandwich art creations</li>
+          <li>Smoothie mixing activities</li>
+        </ul>
+      </div>
+
+      <div class="day-schedule">
+        <h4>Friday - Garden & Stories</h4>
+        <ul class="activity-list">
+          <li>Seed planting activities</li>
+          <li>Plant watering routines</li>
+          <li>Story creation sessions</li>
+          <li>Puppet show performances</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo-gallery">
+    <h2>📸 Workshop Memories</h2>
+    <div class="photo-grid">
+      <img src="gallery5.jpg" alt="Creative Workshop">
+      <img src="gallery3.jpg" alt="Kids Working on Projects">
+      <img src="gallery8.jpg" alt="Art Creations">
+      <img src="gallery6.jpg" alt="Building Activities">
+      <img src="gallery1.jpg" alt="Science Experiments">
+      <img src="gallery2.jpg" alt="Group Activities">
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Intech Kids Play School • All rights reserved<br>
+    <small>For workshop enrollment, contact us at workshops@intechkids.com</small>
+  </footer>
+
+</body>
+
+</html>

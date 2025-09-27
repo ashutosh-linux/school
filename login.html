@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Intech Kids Play School Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --secondary: #4ECDC4;
+      --accent: #ffe66d;
+      --success: #43e97b;
+      --warning: #f39c12;
+      --danger: #e74c3c;
+      --white: #fff;
+      --dark: #22223b;
+      --light-gray: #f8f9fa;
+      --border: #e9ecef;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe66d 0%, #ff6b6b 50%, #4ECDC4 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 100px;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Header Styles */
+    .header {
+      background: linear-gradient(135deg, rgba(34, 34, 59, 0.95) 0%, rgba(34, 34, 59, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-family: 'Baloo 2', cursive;
+      animation: slideInLeft 1s ease-out;
+    }
+
+    .logo img {
+      height: 60px;
+      width: 60px;
+      margin-right: 15px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover img {
+      transform: rotate(360deg) scale(1.1);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .nav a:hover::before {
+      left: 100%;
+    }
+
+    .nav a:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+    }
+
+    .nav a.active {
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    .mobile-menu-toggle span {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Main Container */
+    .login-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 20px;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 40px;
+      align-items: center;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    /* Left Side - Welcome */
+    .welcome-section {
+      text-align: center;
+      color: white;
+    }
+
+    .school-logo {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 30px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--accent);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .welcome-title {
+      font-family: 'Baloo 2', cursive;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .welcome-subtitle {
+      font-size: 1.3rem;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+
+    .features-list {
+      text-align: left;
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .feature-item i {
+      margin-right: 15px;
+      color: var(--accent);
+      font-size: 1.3rem;
+      width: 20px;
+    }
+
+    /* Right Side - Login Form */
+    .login-form-container {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-form-container::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+      background-size: 200% 200%;
+      border-radius: 25px;
+      z-index: -1;
+      animation: gradientMove 4s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .form-header h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .form-header p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    /* Role Selection */
+    .role-selection {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .role-btn {
+      background: rgba(248, 249, 250, 0.8);
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      padding: 20px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .role-btn:hover {
+      background: rgba(255, 107, 107, 0.1);
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .role-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .role-btn i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .role-btn span {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Form Fields */
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 1.1rem;
+      z-index: 2;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px 50px;
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      cursor: pointer;
+      font-size: 1.1rem;
+      z-index: 2;
+    }
+
+    .password-toggle:hover {
+      color: var(--primary);
+    }
+
+    /* Login Button */
+    .login-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 18px;
+      border-radius: 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: none;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Footer Links */
+    .login-footer {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .login-footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 15px;
+    }
+
+    .login-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Demo Credentials */
+    .demo-credentials {
+      background: rgba(255, 235, 59, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .demo-credentials h4 {
+      color: var(--dark);
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .demo-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .demo-role {
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .demo-creds {
+      color: #666;
+    }
+
+    /* Error Message */
+    .error-message {
+      background: rgba(231, 76, 60, 0.1);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    /* Success Message */
+    .success-message {
+      background: rgba(67, 233, 123, 0.1);
+      border: 1px solid var(--success);
+      color: var(--success);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      display: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .login-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        gap: 30px;
+      }
+
+      .welcome-section {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(34, 34, 59, 0.98);
+        flex-direction: column;
+        padding: 20px;
+        backdrop-filter: blur(20px);
+      }
+
+      .nav.active {
+        display: flex;
+      }
+
+      .nav a {
+        margin: 10px 0;
+        text-align: center;
+      }
+
+      .mobile-menu-toggle {
+        display: flex;
+      }
+
+      .mobile-menu-toggle.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+      }
+
+      .mobile-menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .mobile-menu-toggle.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+      }
+
+      .login-container {
+        margin: 10px;
+      }
+
+      .login-form-container {
+        padding: 30px 20px;
+      }
+
+      .welcome-title {
+        font-size: 2.5rem;
+      }
+
+      .role-selection {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .role-btn {
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-align: left;
+      }
+
+      .role-btn i {
+        margin-bottom: 0;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="School Logo">
+      <span>INTECH KIDS PLAY SCHOOL</span>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+      <a href="login.html" class="active">Login</a>
+    </nav>
+    <div class="mobile-menu-toggle" id="mobileMenuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <div class="login-container">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <div class="school-logo">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <h1 class="welcome-title">Welcome to<br>Intech Kids Play School</h1>
+      <p class="welcome-subtitle"></p>
+      
+      <div class="features-list">
+        <div class="feature-item">
+          <i class="fas fa-users-cog"></i>
+          <span>Admin Management Dashboard</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-user-graduate"></i>
+          <span>Parent Portal & Fee Payment</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <span>Teacher Assignment System</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-chart-line"></i>
+          <span>Academic Progress Tracking</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-credit-card"></i>
+          <span>Online Fee Management</span>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-bell"></i>
+          <span>Notifications & Alerts</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="login-form-container">
+      <div class="form-header">
+        <h2>Login</h2>
+        <p>Access your dashboard</p>
+      </div>
+
+      <!-- Demo Credentials -->
+      <div class="demo-credentials">
+        <h4><i class="fas fa-key"></i> Demo Login Credentials</h4>
+        <div class="demo-item">
+          <span class="demo-role">Admin:</span>
+          <span class="demo-creds">admin / admin123</span>
+        </div>
+        <div class="demo-item">
+          <span class="demo-role">Parent:</span>
+          <span class="demo-creds">parent / parent123</span>
+        </div>
+        <div class="demo-item">
+          <span class="demo-role">Teacher:</span>
+          <span class="demo-creds">teacher / teacher123</span>
+        </div>
+      </div>
+
+      <!-- Error/Success Messages -->
+      <div class="error-message" id="errorMessage">
+        Invalid credentials. Please try again.
+      </div>
+      <div class="success-message" id="successMessage">
+        Login successful! Redirecting...
+      </div>
+
+      <!-- Role Selection -->
+      <div class="role-selection">
+        <div class="role-btn active" data-role="admin">
+          <i class="fas fa-user-cog"></i>
+          <span>Admin</span>
+        </div>
+        <div class="role-btn" data-role="parent">
+          <i class="fas fa-user"></i>
+          <span>Parent</span>
+        </div>
+        <div class="role-btn" data-role="teacher">
+          <i class="fas fa-chalkboard-teacher"></i>
+          <span>Teacher</span>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-group">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="username" name="username" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-group">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" id="password" name="password" class="form-control" required>
+            <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
+          </div>
+        </div>
+
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Authenticating...</p>
+        </div>
+
+        <button type="submit" class="login-btn">
+          <i class="fas fa-sign-in-alt"></i>
+          Login
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Website</a>
+        <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle functionality
+    const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+    const nav = document.getElementById('nav');
+
+    if (mobileMenuToggle) {
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenuToggle.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!mobileMenuToggle.contains(e.target) && !nav.contains(e.target)) {
+          mobileMenuToggle.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+
+      // Close mobile menu when window is resized to desktop
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+          mobileMenuToggle.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    }
+
+    let selectedRole = 'admin';
+
+    // Role selection functionality
+    document.querySelectorAll('.role-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+        
+        // Add active class to clicked button
+        btn.classList.add('active');
+        
+        // Update selected role
+        selectedRole = btn.getAttribute('data-role');
+        
+        // Update demo credentials based on role
+        updateDemoCredentials();
+      });
+    });
+
+    // Password toggle functionality
+    document.getElementById('passwordToggle').addEventListener('click', () => {
+      const passwordField = document.getElementById('password');
+      const toggleIcon = document.getElementById('passwordToggle');
+      
+      if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        toggleIcon.className = 'fas fa-eye-slash password-toggle';
+      } else {
+        passwordField.type = 'password';
+        toggleIcon.className = 'fas fa-eye password-toggle';
+      }
+    });
+
+    // Update demo credentials display
+    function updateDemoCredentials() {
+      const usernameField = document.getElementById('username');
+      const passwordField = document.getElementById('password');
+      
+      // Auto-fill credentials based on selected role
+      switch(selectedRole) {
+        case 'admin':
+          usernameField.value = 'admin';
+          passwordField.value = 'admin123';
+          break;
+        case 'parent':
+          usernameField.value = 'parent';
+          passwordField.value = 'parent123';
+          break;
+        case 'teacher':
+          usernameField.value = 'teacher';
+          passwordField.value = 'teacher123';
+          break;
+      }
+    }
+
+    // Login form submission
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      
+      // Hide previous messages
+      document.getElementById('errorMessage').style.display = 'none';
+      document.getElementById('successMessage').style.display = 'none';
+      
+      // Show loading
+      document.querySelector('.loading').style.display = 'block';
+      document.querySelector('.login-btn').disabled = true;
+      
+      // Simulate authentication delay
+      setTimeout(() => {
+        // Simple demo authentication
+        let isValid = false;
+        let redirectUrl = '';
+        
+        switch(selectedRole) {
+          case 'admin':
+            if (username === 'admin' && password === 'admin123') {
+              isValid = true;
+              redirectUrl = 'admin-dashboard.html';
+            }
+            break;
+          case 'parent':
+            if (username === 'parent' && password === 'parent123') {
+              isValid = true;
+              redirectUrl = 'parent-portal.html';
+            }
+            break;
+          case 'teacher':
+            if (username === 'teacher' && password === 'teacher123') {
+              isValid = true;
+              redirectUrl = 'teacher-dashboard.html';
+            }
+            break;
+        }
+        
+        // Hide loading
+        document.querySelector('.loading').style.display = 'none';
+        document.querySelector('.login-btn').disabled = false;
+        
+        if (isValid) {
+          // Show success message
+          document.getElementById('successMessage').style.display = 'block';
+          
+          // Store user session (in real app, use proper session management)
+          localStorage.setItem('userRole', selectedRole);
+          localStorage.setItem('username', username);
+          localStorage.setItem('loginTime', new Date().toISOString());
+          
+          // Redirect after delay
+          setTimeout(() => {
+            window.location.href = redirectUrl;
+          }, 1500);
+        } else {
+          // Show error message
+          document.getElementById('errorMessage').style.display = 'block';
+        }
+      }, 2000);
+    });
+
+    // Auto-fill credentials on page load
+    updateDemoCredentials();
+
+    // Check if user is already logged in
+    const userRole = localStorage.getItem('userRole');
+    if (userRole) {
+      const loginTime = new Date(localStorage.getItem('loginTime'));
+      const now = new Date();
+      const hoursDiff = (now - loginTime) / (1000 * 60 * 60);
+      
+      // Auto-redirect if login is still valid (within 24 hours)
+      if (hoursDiff < 24) {
+        let redirectUrl = '';
+        switch(userRole) {
+          case 'admin': redirectUrl = 'admin-dashboard.html'; break;
+          case 'parent': redirectUrl = 'parent-portal.html'; break;
+          case 'teacher': redirectUrl = 'teacher-dashboard.html'; break;
+        }
+        
+        if (redirectUrl && confirm('You are already logged in. Do you want to continue to your dashboard?')) {
+          window.location.href = redirectUrl;
+        }
+      }
+    }
+  </script>
+</body>
+</html>

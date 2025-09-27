@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Intech Kids Play School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #ff6b6b;
+      --secondary: #4ECDC4;
+      --accent: #ffe66d;
+      --success: #43e97b;
+      --warning: #f39c12;
+      --danger: #e74c3c;
+      --white: #fff;
+      --dark: #22223b;
+      --light-gray: #f8f9fa;
+      --border: #e9ecef;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe66d 0%, #ff6b6b 50%, #4ECDC4 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Header Styles */
+    .header {
+      background: linear-gradient(135deg, rgba(34, 34, 59, 0.95) 0%, rgba(34, 34, 59, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header.scrolled {
+      background: rgba(34, 34, 59, 0.98);
+      padding: 10px 30px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-family: 'Baloo 2', cursive;
+    }
+
+    .logo img {
+      height: 60px;
+      width: 60px;
+      margin-right: 15px;
+      border-radius: 50%;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .nav a:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .nav a.active {
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    .nav a.login-link {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: white;
+      margin-left: 30px;
+      font-weight: 700;
+      border: 2px solid transparent;
+      animation: pulse 2s infinite;
+    }
+
+    .nav a.login-link:hover {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(78, 205, 196, 0.4);
+      border-color: var(--accent);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    .nav.mobile-active {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: rgba(34, 34, 59, 0.98);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transform: translateX(0);
+      z-index: 999;
+    }
+
+    .nav.mobile-active a {
+      margin: 15px 0;
+      font-size: 1.5rem;
+      opacity: 0;
+      animation: fadeInUp 0.5s ease forwards;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 120px 20px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--white), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .hero-icons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .hero-icon {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      border-radius: 50%;
+      font-size: 2rem;
+      color: var(--accent);
+      animation: bounce 2s ease-in-out infinite;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-icon:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .hero-icon:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: slideInLeft 1s ease-out 0.3s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-form::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+      background-size: 200% 200%;
+      border-radius: 25px;
+      z-index: -1;
+      animation: gradientMove 4s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .form-header h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 15px;
+    }
+
+    .form-header p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+      font-size: 1.1rem;
+      z-index: 2;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 15px 50px 15px 50px;
+      border: 2px solid var(--border);
+      border-radius: 15px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .form-control.error {
+      border-color: var(--danger);
+      animation: shake 0.5s;
+    }
+
+    .form-control.success {
+      border-color: var(--success);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .error-message {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .success-message {
+      color: var(--success);
+      font-size: 0.85rem;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Poppins', sans-serif;
+      width: 100%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 107, 107, 0.4);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Contact Info */
+    .contact-info {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 50px;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: slideInRight 1s ease-out 0.5s both;
+    }
+
+    .contact-info h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(248, 249, 250, 0.8);
+      border-radius: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      background: rgba(248, 249, 250, 1);
+      transform: translateX(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-icon {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-right: 20px;
+      box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+    }
+
+    .contact-details h3 {
+      font-size: 1.3rem;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .contact-details p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Map Section */
+    .map-section {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+      backdrop-filter: blur(20px);
+      border-radius: 25px;
+      padding: 50px;
+      margin-bottom: 60px;
+      text-align: center;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: fadeInUp 1s ease-out 0.7s both;
+    }
+
+    .map-section h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+
+    .map-placeholder {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 15px;
+      padding: 60px;
+      margin-top: 30px;
+      border: 2px dashed var(--border);
+      color: #666;
+      font-size: 1.1rem;
+    }
+
+    .map-placeholder i {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    /* Social Links */
+    .social-section {
+      text-align: center;
+      animation: fadeInUp 1s ease-out 0.9s both;
+    }
+
+    .social-section h2 {
+      font-family: 'Baloo 2', cursive;
+      font-size: 2.5rem;
+      color: white;
+      margin-bottom: 30px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+      backdrop-filter: blur(10px);
+      color: white;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .social-link:hover {
+      transform: translateY(-10px) scale(1.1);
+      background: var(--primary);
+      box-shadow: 0 20px 40px rgba(255, 107, 107, 0.4);
+    }
+
+    /* Success Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 2000;
+      backdrop-filter: blur(10px);
+    }
+
+    .modal-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 50px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      color: var(--success);
+      margin-bottom: 20px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: none;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .contact-form,
+      .contact-info,
+      .map-section {
+        padding: 30px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-icons {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .contact-item:hover {
+        transform: translateX(0);
+      }
+
+      .social-links {
+        gap: 15px;
+      }
+
+      .social-link {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Scroll Animations */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.6s ease;
+    }
+
+    .scroll-animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header" id="header">
+    <div class="logo">
+      <img src="imgage.gif" alt="School Logo">
+      <span>INTECH KIDS</span>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="admissionform.html">Admission</a>
+      <a href="gallrey.html">Gallery</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="event.html">Events</a>
+      <a href="blog.html">Blog</a>
+      <a href="login.html" class="login-link">
+        <i class="fas fa-sign-in-alt"></i> Login
+      </a>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <i class="fas fa-bars"></i>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <section class="hero">
+      <h1>Contact Us</h1>
+      <p>We'd love to hear from you! Get in touch with us for any questions about admissions, programs, or to schedule a visit to our campus.</p>
+      <div class="hero-icons">
+        <div class="hero-icon">
+          <i class="fas fa-phone"></i>
+        </div>
+        <div class="hero-icon">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="hero-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+      </div>
+    </section>
+
+    <div class="contact-grid">
+      <!-- Contact Form -->
+      <div class="contact-form scroll-animate">
+        <div class="form-header">
+          <h2>Send Message</h2>
+          <p>Fill out the form below and we'll get back to you soon!</p>
+        </div>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <div class="input-group">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+            <div class="error-message">Please enter your full name</div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <div class="input-group">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+            <div class="error-message">Please enter a valid email address</div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" id="phone" name="phone" class="form-control" pattern="[0-9]{10}" required>
+            </div>
+            <div class="error-message">Please enter a valid 10-digit phone number</div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject *</label>
+            <div class="input-group">
+              <i class="fas fa-tag input-icon"></i>
+              <select id="subject" name="subject" class="form-control" required>
+                <option value="">Select Subject</option>
+                <option value="admission">Admission Inquiry</option>
+                <option value="programs">Programs Information</option>
+                <option value="visit">Schedule a Visit</option>
+                <option value="feedback">Feedback</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="error-message">Please select a subject</div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <div class="input-group">
+              <i class="fas fa-comment input-icon"></i>
+              <textarea id="message" name="message" rows="5" class="form-control" placeholder="Tell us how we can help you..." required></textarea>
+            </div>
+            <div class="error-message">Please enter your message</div>
+          </div>
+
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Sending your message...</p>
+          </div>
+
+          <button type="submit" class="btn">
+            <i class="fas fa-paper-plane"></i>
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="contact-info scroll-animate">
+        <h2>Get In Touch</h2>
+        
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-map-marker-alt"></i>
+          </div>
+          <div class="contact-details">
+            <h3>Visit Us</h3>
+            <p>123 Learning Street<br>Education City, EC 12345<br>Near Central Park</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <div class="contact-details">
+            <h3>Call Us</h3>
+            <p>Main: +91 98765 43210<br>Admission: +91 98765 43211<br>Mon - Fri: 8:00 AM - 6:00 PM</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="contact-details">
+            <h3>Email Us</h3>
+            <p>info@intechkids.com<br>admission@intechkids.com<br>principal@intechkids.com</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="contact-details">
+            <h3>School Hours</h3>
+            <p>Monday - Friday: 8:00 AM - 3:00 PM<br>Saturday: 9:00 AM - 12:00 PM<br>Sunday: Closed</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Section -->
+    <section class="map-section scroll-animate">
+      <h2>Find Us on Map</h2>
+      <p>We're conveniently located in the heart of the city, easily accessible by public transport.</p>
+      <div class="map-placeholder">
+        <i class="fas fa-map-marked-alt"></i>
+        <h3>Interactive Map Coming Soon</h3>
+        <p>In the meantime, you can find us at:<br><strong>123 Learning Street, Education City, EC 12345</strong></p>
+      </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-section scroll-animate">
+      <h2>Follow Us</h2>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="#" class="social-link" title="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" class="social-link" title="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="#" class="social-link" title="YouTube">
+          <i class="fab fa-youtube"></i>
+        </a>
+        <a href="#" class="social-link" title="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="#" class="social-link" title="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Success Modal -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <div class="success-icon">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <h2>Message Sent Successfully!</h2>
+      <p>Thank you for contacting us. We'll get back to you within 24 hours.</p>
+      <button type="button" class="btn" onclick="closeModal()">
+        <i class="fas fa-home"></i>
+        Back to Home
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 100) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobileMenu').addEventListener('click', () => {
+      const nav = document.getElementById('nav');
+      nav.classList.toggle('mobile-active');
+      
+      const icon = document.querySelector('#mobileMenu i');
+      if (nav.classList.contains('mobile-active')) {
+        icon.className = 'fas fa-times';
+      } else {
+        icon.className = 'fas fa-bars';
+      }
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        const nav = document.getElementById('nav');
+        nav.classList.remove('mobile-active');
+        document.querySelector('#mobileMenu i').className = 'fas fa-bars';
+      });
+    });
+
+    // Form validation
+    function validateField(field) {
+      const value = field.value.trim();
+      const errorElement = field.closest('.form-group').querySelector('.error-message');
+      let isValid = true;
+
+      // Clear previous styles
+      field.classList.remove('error', 'success');
+      errorElement.style.display = 'none';
+
+      if (field.hasAttribute('required') && !value) {
+        isValid = false;
+      } else if (field.type === 'email' && value && !isValidEmail(value)) {
+        errorElement.textContent = 'Please enter a valid email address';
+        isValid = false;
+      } else if (field.type === 'tel' && value && !isValidPhone(value)) {
+        errorElement.textContent = 'Please enter a valid 10-digit phone number';
+        isValid = false;
+      }
+
+      if (!isValid) {
+        field.classList.add('error');
+        errorElement.style.display = 'block';
+      } else if (value) {
+        field.classList.add('success');
+      }
+
+      return isValid;
+    }
+
+    function isValidEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+
+    function isValidPhone(phone) {
+      const phoneRegex = /^[0-9]{10}$/;
+      return phoneRegex.test(phone.replace(/\D/g, ''));
+    }
+
+    // Real-time validation
+    document.querySelectorAll('.form-control').forEach(field => {
+      field.addEventListener('blur', () => validateField(field));
+      
+      field.addEventListener('input', () => {
+        if (field.classList.contains('error')) {
+          validateField(field);
+        }
+      });
+    });
+
+    // Phone number formatting
+    document.getElementById('phone').addEventListener('input', (e) => {
+      e.target.value = e.target.value.replace(/\D/g, '');
+    });
+
+    // Form submission
+    document.getElementById('contactForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Validate all fields
+      const fields = document.querySelectorAll('.form-control[required]');
+      let isFormValid = true;
+      
+      fields.forEach(field => {
+        if (!validateField(field)) {
+          isFormValid = false;
+        }
+      });
+
+      if (!isFormValid) {
+        // Scroll to first error
+        const firstError = document.querySelector('.form-control.error');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      // Show loading
+      document.querySelector('.loading').style.display = 'block';
+      document.querySelector('.btn').disabled = true;
+
+      // Simulate form submission
+      setTimeout(() => {
+        document.querySelector('.loading').style.display = 'none';
+        document.getElementById('successModal').style.display = 'block';
+        
+        // Reset form
+        document.getElementById('contactForm').reset();
+        document.querySelectorAll('.form-control').forEach(field => {
+          field.classList.remove('error', 'success');
+        });
+        document.querySelector('.btn').disabled = false;
+      }, 2000);
+    });
+
+    // Close modal
+    function closeModal() {
+      document.getElementById('successModal').style.display = 'none';
+    }
+
+    // Scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    // Observe all scroll-animate elements
+    document.querySelectorAll('.scroll-animate').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Social link interactions
+    document.querySelectorAll('.social-link').forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        link.style.animationPlayState = 'paused';
+      });
+      
+      link.addEventListener('mouseleave', () => {
+        link.style.animationPlayState = 'running';
+      });
+    });
+  </script>
+</body>
+</html>
